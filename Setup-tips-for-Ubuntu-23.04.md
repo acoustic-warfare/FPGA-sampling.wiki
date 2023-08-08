@@ -3,7 +3,7 @@ There were various problems to setting up the computers to build the project and
 # Configure zsh and aactivator
 to be able to run .activate.sh automatically and make configure zsh with some nice features copy the following to .zshrc
 
-´´´ shell
+``` Shell
 # Add .local/bin to path (python exec gets stored here)
 export PATH=/home/$USER/.local/bin:$PATH
 
@@ -85,8 +85,7 @@ ex ()
     echo "'$1' is not a valid file"
   fi
 }
-
-´´´
+```
 
 Download aactivator from github.
 When entering the project folder it might say cowardly refucing when trying to run the .activate.sh the run this command:
