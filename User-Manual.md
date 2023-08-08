@@ -130,12 +130,12 @@ The connector that interfaces with the array is the JC PMOD connector. The pictu
 
 # Setup of UDP receiver 
 
-First you will need to disable the firewall to be able to receive UDP packets from the FPGA. [Linux](https://linuxconfig.org/how-to-enable-disable-firewall-on-ubuntu-18-04-bionic-beaver-linux),  [Windows](https://support.microsoft.com/en-us/windows/turn-microsoft-defender-firewall-on-or-off-ec0844f7-aebd-0583-67fe-601ecf5d774f)  
+First you might need to disable the firewall to be able to receive UDP packets from the FPGA. [Linux](https://linuxconfig.org/how-to-enable-disable-firewall-on-ubuntu-18-04-bionic-beaver-linux),  [Windows](https://support.microsoft.com/en-us/windows/turn-microsoft-defender-firewall-on-or-off-ec0844f7-aebd-0583-67fe-601ecf5d774f)  
 
 Make sure the port in the receiver is the same as in transmitter.  
-Receiver (udp_receiver.c):
+Receiver (udp_reciever.py):
 ``` C
-#define PORT 21844
+UDP_PORT = 21844
 ```  
   
 Transmitter (main.c in SDK):
@@ -143,8 +143,7 @@ Transmitter (main.c in SDK):
 u16_t Port = 21844;
 ```
 
-
-To compile the "udp_receiver.c" code open the ps folder of the project in the terminal and compile the file. The command for compiling the file will depend on whether you use Linux,Windows or Mac-os.
+When running the receiver the user have to input the file name, whether the data should be saved as a txt or bit file and the recording length. If saved as a txt the data will be printed in rows that make it easy to debug and find errors in the sampling. However to listen to the sound the data have to be recorded to a bit file that can later be played using the sound_player.py. 
  
 The udp_receiver is now ready!
 
