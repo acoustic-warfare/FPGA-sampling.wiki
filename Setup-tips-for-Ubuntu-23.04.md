@@ -95,6 +95,7 @@ chmod -R og-w $HOME
 
 
 # Some commands to help with python and venv
+``` shell 
 sudo apt install wget build-essential libncursesw5-dev libssl-dev \
 libsqlite3-dev tk-dev libgdbm-dev libc6-dev libbz2-dev libffi-dev zlib1g-dev
 
@@ -108,10 +109,12 @@ python3 -m venv venv
 
 sudo apt install pipx
 pipx ensurepath
+```
 
 To install with pip in venv example: 
+``` shell 
 ./venv/bin/pip install numpy
-
+```
 # Vivado install tips
 If Vivado downlad gets stuck on device list use the following commands:
 ``` shell 
