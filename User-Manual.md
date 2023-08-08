@@ -205,7 +205,7 @@ If the "new_sample_data.txt" is empty a great start is to use WireShark to se al
 
 # Troubleshooting  
 
-various problems can occur when trying to launch this program. Here is some help to locate and fix some problems. 
+Various problems can occur when trying to launch this program. Here is some help to locate and fix some problems. 
 
 ## Vivado problems
 
