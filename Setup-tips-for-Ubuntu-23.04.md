@@ -114,13 +114,14 @@ To install with pip in venv example:
 
 # Vivado install tips
 If Vivado downlad gets stuck on device list use the following commands:
-
-    sudo apt update
-    sudo apt upgrade
-    sudo apt install libncurses5
-    sudo apt install libtinfo5
-    sudo apt install libncurses5-dev libncursesw5-dev
-    sudo apt install ncurses-compat-libs
+``` shell 
+apt update
+sudo apt upgrade
+sudo apt install libncurses5
+sudo apt install libtinfo5
+sudo apt install libncurses5-dev libncursesw5-dev
+sudo apt install ncurses-compat-libs
+```
     
 Remember to install board-files to vivado this can be found in the [user manual](https://github.com/acoustic-warfare/FPGA-sampling/wiki/User-Manual)
 Some folders might need chmod 777 for all of this to work. 
@@ -131,6 +132,7 @@ Remember to also install cable-drives this too can be found in the [user manual]
 # GHDL
 This seems to work
 Downlad GHDL 2.0.0 zip
+``` shell 
 mkdir ghdl-objs
 cd ghdl-objs
 ./configure --prefix=/usr/local
@@ -138,12 +140,15 @@ cd ghdl-objs
 sudo chmod 777 -R /usr/local/include/ghdl    
 make (in the folder ghdl-objs)
 make install 
+``` 
 
 # VUnit
 Try removing venv and reinstall it whit GHDL.
 Download VUnit from source:
+``` shell 
 git clone --recurse-submodules https://github.com/VUnit/vunit.git
 python setup.py install (in the correct folder)
+```
 
 You can also try adding the following lines to run.py:
 ``` python
