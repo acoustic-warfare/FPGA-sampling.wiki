@@ -182,7 +182,15 @@ Before starting the UDP-receiver beware that it will create a text-file and writ
 The UDP receiver is now recording and saving the data to "new_sample_data.txt". To stop the receiver click ctrl+c in the terminal. If everything worked correctly the data in the text-file should consist of 68 columns and the 48818 rows per second of recorded data. The first and second column should be all ones, the third one is the sample frequency and the fourth a counter. The fifth to 68 column is the data.  
 
 # Startup procedure using SD-card
-The SD-card have to be flashed and a TFTP server have to be set up on the computer which can be found in the [zybo-rt-sampler](https://github.com/acoustic-warfare/zybo-rt-sampler) repository. 
+The SD-card have to be flashed and a TFTP server have to be set up on the computer which can be found in the [zybo-rt-sampler](https://github.com/acoustic-warfare/zybo-rt-sampler) repository. Then two files have to be copied from the project to the /data/tftp/ folder the first is the bitstream using the following command:
+``` Shell
+cp /home/USER_NAME/PROJECT_LOCATION/FPGA-sampling/pl/vivado_files/acoustic_warfare.runs/impl_1/aw_top.bit bitstream
+```
+The we also have to copy over a file containing the C program which can be done using:
+``` Shell
+cp /home/USER_NAME/PROJECT_LOCATION/FPGA-sampling/pl/vivado_files/acoustic_warfare.sdk/SDK_PROJECT_NAME/Debug/SDK_PROJECT_NAME.elf ps.elf
+```
+It is important that the bitstream file have the name "bitstream" and the PS file "ps.elf" for this to work. After doing this simply plug in  the FPGA and turn it on, after a few seconds the FPGA should program using the files in the /data/tftp/ folder and start sending data. 
 
 # Process and analyze the data
 
