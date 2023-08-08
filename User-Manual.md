@@ -85,7 +85,7 @@ IP4_ADDR(&ip_remote, 10, 0, 0, 1);
 Recommended configuration of receiving PCs IP-address
 ``` Shell
 IPv4 addr: 10.0.0.1 
-NET-MASK:   255.255.255.0
+NET-MASK:  255.255.255.0
 GATEWAY:   192.168.1.1
 ```
 
@@ -117,7 +117,7 @@ xemacpsif_resetrx_on_no_rxdata(echo_netif);
 <p align="center">
   <img width="900" height="570" src="https://github.com/IvarNilsson/FPGA-sampling/blob/main/doc/wiki_images/zybo_board_final.png">
 </p>  
-The image highlights the important part of the Zybo that will be used to run this program. First step is to check that the blue jumper in the top left corner is set to USB. Secondly check that the other blue jumper in the top right corner is set to JTAG.  
+The image highlights the important part of the Zybo that will be used to run this program. First step is to check that the blue jumper in the top left corner is set to USB. Secondly check that the other blue jumper in the top right corner is set to JTAG or SD depending on if you program the FPGA over usb or using a SD-card.  
 
 The four LEDs in the middle will indicate how full the FIFO cues are. The LD3 symbolizes empty, LD2 almost empty, LD1 almost full and LD0 full. When the program is running it is important that LD0 are off since this would mean that samples are lost.  
 
@@ -148,7 +148,7 @@ To compile the "udp_receiver.c" code open the ps folder of the project in the te
  
 The udp_receiver is now ready!
 
-# Startup procedure
+# Startup procedure using JTAG
 
 First turn on the FPGA and open SDK. Then to simplify debugging connect the SDK serial-monitor for the connected Zybo. On Linux we first have to allow read and write ability by entering following command in the terminal. ttyUSB1 might have to be changed to the right port of the computer. 
 ```
@@ -180,6 +180,9 @@ After this is printed in the SDK terminal the ACT led should start blinking rapi
 Before starting the UDP-receiver beware that it will create a text-file and write a lot of data. Therefore make sure to not run the program for more than a couple seconds to keep the files at manageable sizes. To start the receiver open the PS folder in a terminal and run the UDP-receiver.  
 
 The UDP receiver is now recording and saving the data to "new_sample_data.txt". To stop the receiver click ctrl+c in the terminal. If everything worked correctly the data in the text-file should consist of 68 columns and the 48818 rows per second of recorded data. The first and second column should be all ones, the third one is the sample frequency and the fourth a counter. The fifth to 68 column is the data.  
+
+# Startup procedure using SD-card
+The SD-card have to be flashed and a TFTP server have to be set up on the computer which can be found in the [zybo-rt-sampler](https://github.com/acoustic-warfare/zybo-rt-sampler) repository. 
 
 # Process and analyze the data
 
