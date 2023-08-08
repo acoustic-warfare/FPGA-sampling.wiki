@@ -28,7 +28,7 @@ Recommended:
 [Follow this link for guide on cloning repository](https://docs.github.com/en/repositories/creating-and-managing-repositories/cloning-a-repository#cloning-a-repository).  
 
 # Configuring build.tcl file
-To make the project to be created for the correct FPGA-board and config the launch we have to set some parameters in the build.tcl script. This will be slightly diffrent depending if you use the Zybo Z7-20 or the Zybo Z7-10.
+To change what to launch when running the script change the following parameters. If you use a zybo z7-10 some changes have to be done to reduce the size of the fifos to reduce the number of b-rams used. There might be more changes needed and the axi-full have only been tested on the z7-20. 
 
 ## Configuration on the Z7-20
 The only lines that have to be altered are the options parameters the recommend parameters are 
@@ -63,7 +63,7 @@ If you use the Z7-20 the build.tcl script will handle all of the setup. The only
 ```
 build
 ```
-After writing this, the creation-process will start and a bit-stream will be generated. This will take between 10-15 minutes. When SDK is launched the build is complete. 
+After writing this, the creation-process will start and a bit-stream will be generated. This will take about 30 minutes. When SDK is launched the build is complete. 
 
 ## Build on the Z7-10
 Since the Zybo Z7-10 have less B-RAM than the Z7-20 we have to decrease the size of the FIFO used. Therefore the bit-stream is not automatically created. After Vivado launches open the FIFO block-diagram that can be found by expanding aw_top then fifo_bd_wrapper_gen[0] then open fifo_bd_i. In the block-design double click the FIFO-block and open the "Native Ports" tab. Change the "Write Depth" from 1024 to 512. Than validate and save the updated block-design. Now click "Generate Bitstream" and wait for the implementation to finish. 
@@ -73,26 +73,33 @@ After the bitstream is complete open the "File" tab and chose "Export Hardware" 
 # Creating the SDK project
 Now it is time to program the Zynq processor. To start open the "File" tab and chose "New" then "Application Project". Enter a project name and click "Next>", chose the "lwIP Echo Server" template and click "Finish". 
 
-When the project is created start by opening the "src" folder in the project and then deleting the "echo.c" file. Open the "main.c" file and replace the code with the code from [udp_transmitter.c](../blob/main/ps/udp_transmitter_sdk.c). 
+When the project is created start by clicking the "Modify this BSP's Settings" it is located under the system.mss tabe. Then navigate trough the side tabs "Overview" then "standalone" and finally to "lwip141". Under this tabe locate the "temac_adapter_options" droppdown and change the "phy_link_speed" from "Autodetect(CONFIG_LINKSPEED_AUTODETECT)" to "1000 Mbps (CONFIG_LINKSPEED1000). This fixes a problem where the program gets stuck in a auto negotiation for the speed which seems to have problems with some versions of linux. 
 
-The first and most important thing to change in the main file is the ip of the receiving pc. 
+To the create the source files for the udp transmitter open "src" folder in the project and then deleting the "echo.c" file. Open the "main.c" file and replace the code with the code from [udp_transmitter.c](../blob/main/ps/udp_transmitter_sdk.c). 
+
+The first and most important thing to change in the main file is the ip of the receiving pc. We used 10.0.0.1 and then match it manually on the receiving computer instead to make the same program able to run on all PCs. 
 ``` C
-// ip of reciving pc
-IP4_ADDR(&ip_remote, 192, 168, 1, 3); 
+// ip of receiving pc
+IP4_ADDR(&ip_remote, 10, 0, 0, 1);
 ```  
+Recommended configuration of receiving PCs IP-address
+``` Shell
+IPv4 addr: 10.0.0.1 
+NET-MASK:   255.255.255.0
+GATEWAY:   192.168.1.1
+```
 
 There are a few more parameters that can be good to know about but they do not need to be changed for the program to work. 
 ``` C
-// set number of arrays used
-u32 nr_arrays = 1;
+    // set number of arrays used
+    u32 nr_arrays = 4;
 
-// set number of 32bit slots in payload_header
-u32 payload_header_size = 4;
+    // set number of 32bit slots in payload_header
+    u32 payload_header_size = 2;
 
-// constants that will be sent in payload_header
-u32 array_id = 1;
-u32 protocol_ver = 1;
-u32 samp_frequency = 15625;
+    // constants that will be sent in payload_header
+    u32 protocol_ver = 2;
+    u32 frequency = 48828;
 ```
 
 The port is also set in the main file, later in the UDP-receiver it is important that the port number is the same. 
