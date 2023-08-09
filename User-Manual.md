@@ -5,8 +5,11 @@ Here is a complete guide to build and run the FPGA-sampler.
 To be able to build the project some hardware and programs are required. 
 
 ## Hardware 
-Zybo Z7-20 
-Microphone array
+Zybo Z7-20 <br/>
+Microphone array <br/>
+12-pin PMOD cables <br/>
+Ethernet cable <br/>
+5V external power supply with a barrel jack connector (coaxial power connector)
 
 ## Software
 Required:  
