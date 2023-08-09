@@ -5,7 +5,7 @@ Here is a complete guide to build and run the FPGA-sampler.
 To be able to build the project some hardware and programs are required. 
 
 ## Hardware 
-Zybo Z7-20 or Zybo Z7-10  
+Zybo Z7-20 
 Microphone array
 
 ## Software
@@ -42,19 +42,6 @@ set options {
 }
 ```
 
-
-## Configuration on the Z7-10
-On the Zybo Z7-10 we have to do a bit more manual configuration, therefore the parameters need to be set to
-``` tcl
-set options {
-   {gui.arg   "1"             "Launch in gui (1 to lanch gui | 0 not lanch gui)" }
-   {board.arg "10"            "Select part (10 for Zybo z7-10|20 for Zybo z7-20)"}
-   {synth.arg "0"             "Run synth (1 to run synth | 0 not run synth)"     }
-   {impl.arg  "0"             "Run impl (1 to run impl | 0 not run impl)"        }
-   {sdk.arg   "0"             "Launch SDK (1 to launch SDK | 0 not launch SDK)"  }
-}
-```
-
 # Build the project
 Launching the project and generating a bitstream is slightly different depending on if you use the Zybo Z7-10 or the Z7-20. 
 
@@ -64,11 +51,6 @@ If you use the Z7-20 the build.tcl script will handle all of the setup. The only
 build
 ```
 After writing this, the creation-process will start and a bit-stream will be generated. This will take about 30 minutes. When SDK is launched the build is complete. 
-
-## Build on the Z7-10
-Since the Zybo Z7-10 have less B-RAM than the Z7-20 we have to decrease the size of the FIFO used. Therefore the bit-stream is not automatically created. After Vivado launches open the FIFO block-diagram that can be found by expanding aw_top then fifo_bd_wrapper_gen[0] then open fifo_bd_i. In the block-design double click the FIFO-block and open the "Native Ports" tab. Change the "Write Depth" from 1024 to 512. Than validate and save the updated block-design. Now click "Generate Bitstream" and wait for the implementation to finish. 
-
-After the bitstream is complete open the "File" tab and chose "Export Hardware" under "Export". Make sure the "Include Bitstream" is checked. Lastly under the "File" tab click "Lanch SDK". 
 
 # Creating the SDK project
 Now it is time to program the Zynq processor. To start open the "File" tab and chose "New" then "Application Project". Enter a project name and click "Next>", chose the "lwIP Echo Server" template and click "Finish". 
@@ -115,18 +97,23 @@ xemacpsif_resetrx_on_no_rxdata(echo_netif);
 # Connecting the hardware 
 
 <p align="center">
-  <img width="900" height="570" src="https://github.com/IvarNilsson/FPGA-sampling/blob/main/doc/wiki_images/zybo_board_final.png">
+  <img width="900" height="570" src="https://github.com/IvarNilsson/FPGA-sampling/blob/main/doc/wiki_images/zybo-z7-20.png">
 </p>  
 The image highlights the important part of the Zybo that will be used to run this program. First step is to check that the blue jumper in the top left corner is set to USB. Secondly check that the other blue jumper in the top right corner is set to JTAG or SD depending on if you program the FPGA over usb or using a SD-card.  
 
-The four LEDs in the middle will indicate how full the FIFO cues are. The LD3 symbolizes empty, LD2 almost empty, LD1 almost full and LD0 full. When the program is running it is important that LD0 are off since this would mean that samples are lost.  
+The four LEDs in the middle will indicate how full the FIFO cues are. The LD3 symbolizes empty, LD2 almost empty, LD1 almost full and LD0 full. When the program is running it is important that LD0 are off since this would mean that samples are lost. This function does only work when the leftmost switch sw3 is on LD5 will light green. 
+
+To pad the data with a mic id (instead of 2's compliment) sw3 and sw0 should be on, LD5 will turn green and LD6 red. 
+To run with the generated simulated data instead of the array bitstream sw0 and sw1 should be on, LD5 and LD6 will turn green.   
+To send a predetermined bit combination in the MUX instead of mic data sw0 and sw2 should be on, LD5 will turn green and LD6 blue. 
+The switches can be combined to fit the purpose and are not compulsory for sampling. 
 
 The last part are the LEDs ACT and LINK by the Ethernet port. When the program is running and sending UDP-packets LINK will blink slowly and ACT should blink rapidly.  
 
 <p align="center">
   <img width="600" height="330" src="https://github.com/IvarNilsson/FPGA-sampling/blob/main/doc/wiki_images/pmod_jc_final.png">
 </p>  
-The connector that interfaces with the array is the JC PMOD connector. The picture indicates how the pins are configured and if the array is placed with the microphone inputs facing up it should be able to plug straight in to the connector. 
+The connectors that interfaces with the array are the PMOD connectors. The picture indicates how the pins are configured and if the array is placed with the microphone inputs facing up it should be able to plug straight in to the connector. 
 
 # Setup of UDP receiver 
 
