@@ -123,7 +123,7 @@ The connectors that interfaces with the array are the PMOD connectors. The pictu
 </p>  
 
 
-To run the program with 4 arrays they need to be placed adjacent to each other with the PMOD pins facing to the left. The arrays are then connected as follows to the Zybo's PMOD ports from left to right (with front view) with the set amount of PMOD cables: 
+To run the program with 4 arrays they need to be placed adjacent to each other with the PMOD pins facing to the left. The arrays are then connected as follows to the Zybo's PMOD ports from right to left (with view of back side of arrays) with the set amount of PMOD cables: 
 * Array nr 1 (PCBA 2 DEFECTIVE) to JE, 1 cable
 * Array nr 2 (PCBA 1) to JB, 1 cable 
 * Array nr 3 (PCBA 2) to JC, 2 cables
