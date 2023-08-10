@@ -1,4 +1,4 @@
-# Here are a list of things that are currently not working, up to date or implemented
+# Here are a list of things that are currently not working, not up to date or not implemented
 
 - Sampling counter. The sample counter is created in full_sample but when we changed from axi lite to axi full we never updated it to make it work. It is not a complicated fix but would be nice to have for debugging. A simple fix would be to send in from full sample to a axi lite register that is then read from ps. Important is to make sure that there is a fifo for the sample counter simular to the fifos for data so that the counter is in sync with the samples. 
 
