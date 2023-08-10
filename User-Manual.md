@@ -130,7 +130,7 @@ To run the program with 4 arrays they need to be placed adjacent to each other w
 * Array nr 4 (Version 1) to JD, 3 cables
 
 <p align="center">
-  <img width="1000" height="730" src="https://github.com/acoustic-warfare/FPGA-sampling/blob/main/doc/pictures/array_structure.png">
+  <img width="900" height="495" src="https://github.com/acoustic-warfare/FPGA-sampling/blob/main/doc/pictures/array_structure.png">
 </p>  
 
 
