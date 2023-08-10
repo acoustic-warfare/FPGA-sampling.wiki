@@ -13,13 +13,18 @@ Ethernet cable <br/>
 
 ## Software
 Required:  
-[Vivado 2017.4](https://www.xilinx.com/support/download/index.html/content/xilinx/en/downloadNav/vivado-design-tools/archive.html) other versions of Vivado will also work but have not been tested on. If you use Vivado 2020.1 or newer Vitis will be used instead of SDK and some changes might be needed. 
-
+[Vivado 2017.4](https://www.xilinx.com/support/download/index.html/content/xilinx/en/downloadNav/vivado-design-tools/archive.html) other versions of Vivado will also work but have not been tested on. If you use Vivado 2020.1 or newer Vitis will be used instead of SDK and some changes might be needed. <br/>
 [SDK](https://www.xilinx.com/products/design-tools/legacy-tools/sdk.html) will be included in Vivado.  
+
+[Zsh and Aactivator](https://github.com/acoustic-warfare/FPGA-sampling/wiki/Setup-tips-for-Ubuntu-23.04#configure-zsh-and-aactivator) for sourcing the project's environment. 
 
 Recommended:  
 [VSCode](https://code.visualstudio.com/Download) or other IDE  
-[WireShark](https://www.wireshark.org/#download) for finding buggs
+[WireShark](https://www.wireshark.org/#download) for finding bugs <br/>
+[GHDL, VUnit, GTKWave](https://github.com/acoustic-warfare/FPGA-sampling/wiki/Setup-tips-for-Ubuntu-23.04#ghdl) for testing. <br/>
+
+Other good [Set-up tips](https://github.com/acoustic-warfare/FPGA-sampling/wiki/Setup-tips-for-Ubuntu-23.04) can be found here. 
+
 
 ## Drivers
 [Install board files](https://digilent.com/reference/programmable-logic/guides/installing-vivado-and-vitis#install_digilent_s_board_files)  
@@ -30,26 +35,12 @@ Recommended:
 
 [Follow this link for guide on cloning repository](https://docs.github.com/en/repositories/creating-and-managing-repositories/cloning-a-repository#cloning-a-repository).  
 
-# Configuring build.tcl file
-To change what to launch when running the script change the following parameters. If you use a zybo z7-10 some changes have to be done to reduce the size of the fifos to reduce the number of b-rams used. There might be more changes needed and the axi-full have only been tested on the z7-20. 
-
-## Configuration on the Z7-20
-The only lines that have to be altered are the options parameters the recommend parameters are 
-``` tcl
-set options {
-   {gui.arg   "1"             "Launch in gui (1 to lanch gui | 0 not lanch gui)" }
-   {board.arg "20"            "Select part (10 for Zybo z7-10|20 for Zybo z7-20)"}
-   {synth.arg "1"             "Run synth (1 to run synth | 0 not run synth)"     }
-   {impl.arg  "1"             "Run impl (1 to run impl | 0 not run impl)"        }
-   {sdk.arg   "1"             "Launch SDK (1 to launch SDK | 0 not launch SDK)"  }
-}
-```
 
 # Build the project
 Launching the project and generating a bitstream is slightly different depending on if you use the Zybo Z7-10 or the Z7-20. 
 
 ## Build on the Z7-20
-If you use the Z7-20 the build.tcl script will handle all of the setup. The only thing you need to do is enter the project folder through the terminal and write in the terminal. 
+build.tcl script will handle all of the setup. The only thing you need to do is enter the project folder through the terminal and write in the terminal. 
 ```
 build
 ```
@@ -58,9 +49,9 @@ After writing this, the creation-process will start and a bit-stream will be gen
 # Creating the SDK project
 Now it is time to program the Zynq processor. To start open the "File" tab and chose "New" then "Application Project". Enter a project name and click "Next>", chose the "lwIP Echo Server" template and click "Finish". 
 
-When the project is created start by clicking the "Modify this BSP's Settings" it is located under the system.mss tabe. Then navigate trough the side tabs "Overview" then "standalone" and finally to "lwip141". Under this tabe locate the "temac_adapter_options" droppdown and change the "phy_link_speed" from "Autodetect(CONFIG_LINKSPEED_AUTODETECT)" to "1000 Mbps (CONFIG_LINKSPEED1000). This fixes a problem where the program gets stuck in a auto negotiation for the speed which seems to have problems with some versions of linux. 
+When the project is created start by clicking the "Modify this BSP's Settings" it is located under the system.mss tabe. Then navigate trough the side tabs "Overview" then "standalone" and finally to "lwip141". Under this tabe locate the "temac_adapter_options" dropdown and change the "phy_link_speed" from "Autodetect(CONFIG_LINKSPEED_AUTODETECT)" to "1000 Mbps (CONFIG_LINKSPEED1000). This fixes a problem where the program gets stuck in an auto negotiation for the speed which seems to have problems with some versions of Linux. 
 
-To the create the source files for the udp transmitter open "src" folder in the project and then deleting the "echo.c" file. Open the "main.c" file and replace the code with the code from [udp_transmitter.c](../blob/main/ps/udp_transmitter_sdk.c). 
+To the create the source files for the UDP transmitter open "src" folder in the project and then deleting the "echo.c" file. Open the "main.c" file and replace the code with the code from [transmitter_axi_full.c](https://github.com/acoustic-warfare/FPGA-sampling/blob/main/ps/transmitter_axi_full.c) for AXI-Full (2 or more arrays) or [transmitter_axi_lite_old.c](https://github.com/acoustic-warfare/FPGA-sampling/blob/main/ps/transmitter_axi_lite_old.c) for AXI-Lite (1 array). 
 
 The first and most important thing to change in the main file is the ip of the receiving pc. We used 10.0.0.1 and then match it manually on the receiving computer instead to make the same program able to run on all PCs. 
 ``` C
@@ -87,7 +78,7 @@ There are a few more parameters that can be good to know about but they do not n
     u32 frequency = 48828;
 ```
 
-The port is also set in the main file, later in the UDP-receiver it is important that the port number is the same. 
+The port is also set in the main file, later in the [UDP-receiver](https://github.com/acoustic-warfare/FPGA-sampling/blob/main/python_scripts/udp_reciever.py) it is important that the port number is the same. 
 ``` C
 u16_t Port = 21844;
 ``` 
@@ -100,23 +91,49 @@ xemacpsif_resetrx_on_no_rxdata(echo_netif);
 # Connecting the hardware 
 
 <p align="center">
-  <img width="900" height="570" src="https://github.com/IvarNilsson/FPGA-sampling/blob/main/doc/wiki_images/zybo-z7-20.png">
+  <img width="900" height="570" src="https://github.com/acoustic-warfare/FPGA-sampling/blob/main/doc/wiki_images/zyb-z7-20.png">
 </p>  
-The image highlights the important part of the Zybo that will be used to run this program. First step is to check that the blue jumper in the top left corner is set to USB. Secondly check that the other blue jumper in the top right corner is set to JTAG or SD depending on if you program the FPGA over usb or using a SD-card.  
+The image highlights the important part of the Zybo that will be used to run this program. Make sure to check: 
 
-The four LEDs in the middle will indicate how full the FIFO cues are. The LD3 symbolizes empty, LD2 almost empty, LD1 almost full and LD0 full. When the program is running it is important that LD0 are off since this would mean that samples are lost. This function does only work when the leftmost switch sw3 is on LD5 will light green. 
+1. The blue jumper in the top left corner is set to WALL, when using an external power source. 
+2. The other blue jumper in the top right corner is set to JTAG or SD, depending on if you program the FPGA over UDB or using a SD-card.  
 
-To pad the data with a mic id (instead of 2's compliment) sw3 and sw0 should be on, LD5 will turn green and LD6 red. 
-To run with the generated simulated data instead of the array bitstream sw0 and sw1 should be on, LD5 and LD6 will turn green.   
-To send a predetermined bit combination in the MUX instead of mic data sw0 and sw2 should be on, LD5 will turn green and LD6 blue. 
-The switches can be combined to fit the purpose and are not compulsory for sampling. 
+The Zybo also has integrated LED lights and switches which for this project has their own purpose: 
+* The four LEDs in the middle will indicate how full the FIFO cues are when the switch **sw3** is on, LD5 will turn green. 
+    * LD3 symbolizes empty
+    * LD2 almost empty
+    * LD1 almost full 
+    * LD0 full. 
+* To pad the data with a mic id (instead of 2's compliment) **sw0** should be on. To get confirmation turn sw3 on and LD5 will turn green and LD6 red. <br/>
+* To run with the generated simulated data instead of the array bitstream **sw1** should be on. To get confirmation turn sw3 on and LD5 as well as LD6 will turn green. 
+* To send a predetermined bit combination in the MUX instead of mic data **sw2** should be on. To get confirmation turn sw3 on and LD5 will turn green and LD6 blue. 
 
-The last part are the LEDs ACT and LINK by the Ethernet port. When the program is running and sending UDP-packets LINK will blink slowly and ACT should blink rapidly.  
+The switches can be combined to fit the purpose and are not compulsory for the sampling. 
+
+When the program is running and sending UDP-packets the LED LINK will blink slowly and ACT should blink rapidly, they are placed by the Ethernet port.  
 
 <p align="center">
-  <img width="600" height="330" src="https://github.com/IvarNilsson/FPGA-sampling/blob/main/doc/wiki_images/pmod_jc_final.png">
+  <img width="600" height="330" src="https://github.com/acoustic-warfare/FPGA-sampling/blob/main/doc/wiki_images/pmod_jc_final.png">
 </p>  
+
 The connectors that interfaces with the array are the PMOD connectors. The picture indicates how the pins are configured and if the array is placed with the microphone inputs facing up it should be able to plug straight in to the connector. 
+
+<p align="center">
+  <img width="600" height="330" src="https://github.com/acoustic-warfare/FPGA-sampling/blob/main/doc/pictures/connection.png">
+</p>  
+
+
+To run the program with 4 arrays they need to be placed adjacent to each other with the PMOD pins facing to the left. The arrays are then connected as follows to the Zybo's PMOD ports from left to right (with front view) with the set amount of PMOD cables: 
+* Array nr 1 (PCBA 2 DEFECTIVE) to JE, 1 cable
+* Array nr 2 (PCBA 1) to JB, 1 cable 
+* Array nr 3 (PCBA 2) to JC, 2 cables
+* Array nr 4 (Version 1) to JD, 3 cables
+
+<p align="center">
+  <img width="1000" height="730" src="https://github.com/acoustic-warfare/FPGA-sampling/blob/main/doc/pictures/array_structure.png">
+</p>  
+
+
 
 # Setup of UDP receiver 
 
@@ -139,7 +156,7 @@ The udp_receiver is now ready!
 
 # Startup procedure using JTAG
 
-First turn on the FPGA and open SDK. Then to simplify debugging connect the SDK serial-monitor for the connected Zybo. On Linux we first have to allow read and write ability by entering following command in the terminal. ttyUSB1 might have to be changed to the right port of the computer. 
+First turn on the FPGA and open SDK. Make sure the blue jumper is set to JTAG. Then to simplify debugging connect the SDK serial-monitor for the connected Zybo. On Linux we first have to allow read and write ability by entering following command in the terminal. ttyUSB1 might have to be changed to the right port of the computer. 
 ```
 sudo chmod 666 /dev/ttyUSB1
 ```
@@ -175,31 +192,30 @@ The SD-card have to be flashed and a TFTP server have to be set up on the comput
 ``` Shell
 cp /home/USER_NAME/PROJECT_LOCATION/FPGA-sampling/pl/vivado_files/acoustic_warfare.runs/impl_1/aw_top.bit bitstream
 ```
-The we also have to copy over a file containing the C program which can be done using:
+The we also have to copy over a file containing the C program (the UDP transmitter) which can be done using:
 ``` Shell
 cp /home/USER_NAME/PROJECT_LOCATION/FPGA-sampling/pl/vivado_files/acoustic_warfare.sdk/SDK_PROJECT_NAME/Debug/SDK_PROJECT_NAME.elf ps.elf
 ```
-It is important that the bitstream file have the name "bitstream" and the PS file "ps.elf" for this to work. After doing this simply plug in  the FPGA and turn it on, after a few seconds the FPGA should program using the files in the /data/tftp/ folder and start sending data. 
+It is important that the bitstream file have the name "bitstream" and the PS file "ps.elf" for this to work. After doing this simply plug in  the FPGA and turn it on, after a few seconds the FPGA should program using the files in the /data/tftp/ folder and start sending data. The ACT LED will blink rapidly. 
 
 # Process and analyze the data
 
-The first and most important way to analyze the data is to listen to it. This is done with "sound_player.py". Make sure the variables have the right name for your file and run the program. If the sound is extremely noisy there might be a delay problem in the sampling more on that in the [troubleshooting](#Troubleshooting) section.  
+The python script "udp_receiver.py" has two purposes. 
+1.  It can be used to check the bits sent from the FPGA in a txt file. This can be helpful to see if everything is timed correctly as patterns will appear if there are problems with the delay. 
+2. It created an audio file to be used in other python scrips to analyze data. 
 
-The python script "udp_p.py" can be used to check the bits that are sent from the FPGA. This can be very helpful to see that everything is timed correctly. If there are problems with the delay, patterns will appear that help find the problem. More on this is also found under the [troubleshooting](#Troubleshooting) section.  
+The script "sound_player.py" allows you to listen to the audio of a mic from the array. Make sure the variables have the right name for your file and run the program. If the sound is extremely noisy there might be a delay problem in the sampling more on that in the [troubleshooting](#Troubleshooting) section.  
 
-Sample_counter_check.py can be used to check if there are any missing UDP-packets. The if there are any other terminal outputs than the number of rows in the data file there are packets missing.  
+Another script for audio files is "analyze_from_file.py". It will plot different graphs of the microphone data. It's recommended to record a sinus wave (500-1000 MHz). Figure 2 and 3 of the script can be helpful in finding malfunctioning microphones on the array.  
 
-Signal_analyzer.py can be used to plot various data from the microphones. Figure 2 and 3 can be very helpful in finding broken microphones on the array.  
-
-If the "new_sample_data.txt" is empty a great start is to use WireShark to se all Ethernet communication to the computer. This is a great first step in [troubleshooting](#Troubleshooting) if there is no data received.  
 
 # Troubleshooting  
 
-Various problems can occur when trying to launch this program. Here is some help to locate and fix some problems. 
+Various problems can occur when trying to launch this program. Here is some help to locate and fix some of the problems. 
 
 ## Vivado problems
 
-If the bit-stream generation was unsuccessful here are some tips. 
+If the bit-stream generation was unsuccessful here are some tips: 
 
 ### Vivado not able to config Zynq block
 
@@ -207,20 +223,22 @@ If Vivado is unable to configure the Zynq block in the block design this can be 
 
 ### Vivado crashing when trying to generate a bit-stream
 
-This problem has not completely bean solved but something that seems to help is to set "Number of jobs" to one. 
+A solution for this problem has not been found. Try again and set "Number of jobs" to one in Vivado or in build.tcl. 
 
 ## No data received  
 
-If "new_sample_data.txt" is empty a good first step is to see if the computer is receiving any UDP-packets. The recommended tool for this is WireShark which will display all the packets received by the computer. If there are no packages showing up here when running the FPGA there is a problem with the UDP-transmitter. A good first test is to do a [UDP-ping test](https://xilinx-wiki.atlassian.net/wiki/spaces/A/pages/18842073/Zynq-7000+AP+SoC+Benchmarking+debugging+-+Ethernet+Tech+Tip). If there is no contact with the FPGA try just a [Hello World test](https://www.centennialsoftwaresolutions.com/post/run-hello-world-on-a-zc702) to see that the Zynq processor is configured correctly. 
+If "new_sample_data.txt" (generated from "udp_receiver.py")is empty a good first step is to see if the computer is receiving any UDP-packets. The recommended tool for this is WireShark which will display all the packets received by the computer. If there are no packages showing up here when running the FPGA there is a problem with the UDP-transmitter. A good first test is to do a [UDP-ping test](https://xilinx-wiki.atlassian.net/wiki/spaces/A/pages/18842073/Zynq-7000+AP+SoC+Benchmarking+debugging+-+Ethernet+Tech+Tip). If there is no contact with the FPGA try just a [Hello World test](https://www.centennialsoftwaresolutions.com/post/run-hello-world-on-a-zc702) to see that the Zynq processor is configured correctly. 
 
-If there are packets received by WireShark but no data in the "new_sample_data.txt" file then it is probably a receiver problem. Start by checking that the port in "udp_receiver.c" is the same as in "udp_transmitter_sdk.c". If they are the same but there are still no data try running "udp_p.py" and if samples are printed in the terminal. If there is data printed make sure the "udp_receiver.c" have a correct file-path for creating "new_sample_data.txt". If there is no data when running "udp_p.py" the problem is more likely caused by a firewall or something similar. 
+If there are packets received by WireShark but no data in the "new_sample_data.txt" file then it is probably a receiver problem. Start by checking that the port in "udp_receiver.py" is the same as in "transmitter_axi_full.c". Else the problem is more likely caused by a firewall or something similar. 
 
 ## Bad data received
 
 ### Only receiving zeros  
 
-There are some things that can cause the receiver to only get zeros. The first is a bad mic-array, if possible try a different array. The second one is a bad WS signal. Try extending the duration of WS in ws_pulse.vhd to three pulses long and look at it in a oscilloscope to see that it is a nice square wave with the correct interval. 
+There are some things that can cause the receiver to only get zeros. The first is a bad mic-array, if possible try a different array. The second one is a bad WS signal. Try extending the duration of WS in "ws_pulse.vhd" to three pulses long and look at it in a oscilloscope to see that it is a nice square wave with the correct interval. 
 
 ### Noisy and bad sound
 
-If data is received correctly but it is noisy and sounds bad there are a couple of different things to try. The first fix is to lower the sampling frequency. This can be the cause of the problem but in our experience frequency under 16 kHz should not create noisy data. A second adjustment is to check the delay. A small delay from when WS is activated to when the FPGA start to sample might be needed for optimal result. This can be added in "sample.vhd". To see if a delay is needed and the size of the delay try to use "udp_p.py" and search for patterns that creates very big values. If the sampling is of by as little as one bit the data can be completely unusable. 
+If data is received correctly but it is noisy and sounds bad there are a couple of different things to try. The first fix is to lower the sampling frequency. This can be the cause of the problem but in our experience frequency under 16 kHz should not create noisy data. Be aware that if the data is to be used with the Acoustic Warfare beamforming algorithm the frequency should not be lowered.
+
+A second adjustment is to check the delay. A small delay from when WS is activated to when the FPGA start to sample might be needed for optimal result. This can be added in "aw_top.vhd" under the sample_gen_n as "index". To see if a delay is needed and the size of the delay try to use "udp_receiver.py" and search for patterns that creates very big values. If the sampling is of by as little as one bit the data can be completely unusable. 
