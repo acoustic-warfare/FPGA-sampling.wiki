@@ -119,7 +119,7 @@ When the program is running and sending UDP-packets the LED LINK will blink slow
 The connectors that interfaces with the array are the PMOD connectors. The picture indicates how the pins are configured and if the array is placed with the microphone inputs facing up it should be able to plug straight in to the connector. 
 
 <p align="center">
-  <img width="550" height="360" src="https://github.com/acoustic-warfare/FPGA-sampling/blob/main/doc/pictures/connection.png">
+  <img width="848" height="402" src="https://github.com/acoustic-warfare/FPGA-sampling/blob/main/doc/pictures/connection.png">
 </p>  
 
 
