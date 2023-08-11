@@ -9,7 +9,7 @@ To run the program with 4 arrays they need to be placed adjacent to each other w
 
 See images bellow for reference. 
 <p align="center">
-  <img width="1176" height="506" src="https://github.com/acoustic-warfare/FPGA-sampling/blob/main/doc/pictures/complete_setup.jpg">
+  <img width="1176" height="503" src="https://github.com/acoustic-warfare/FPGA-sampling/blob/main/doc/pictures/complete_setup.jpg">
 </p>  
 
 # Camera 
