@@ -242,3 +242,6 @@ There are some things that can cause the receiver to only get zeros. The first i
 If data is received correctly but it is noisy and sounds bad there are a couple of different things to try. The first fix is to lower the sampling frequency. This can be the cause of the problem but in our experience frequency under 16 kHz should not create noisy data. Be aware that if the data is to be used with the Acoustic Warfare beamforming algorithm the frequency should not be lowered.
 
 A second adjustment is to check the delay. A small delay from when WS is activated to when the FPGA start to sample might be needed for optimal result. This can be added in "aw_top.vhd" under the sample_gen_n as "index". To see if a delay is needed and the size of the delay try to use "udp_receiver.py" and search for patterns that creates very big values. If the sampling is of by as little as one bit the data can be completely unusable. 
+
+# Future work
+Some other known problems and future work can be found [here](https://github.com/acoustic-warfare/FPGA-sampling/wiki/Known-Problems-and-Future-Work). 
