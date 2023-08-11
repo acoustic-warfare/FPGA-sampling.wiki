@@ -1,1 +1,0 @@
-A detailed setup of the microphone arrays and their corresponding cables. 
