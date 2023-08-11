@@ -18,6 +18,9 @@ The camera should be placed on top and right in the middle of the arrays.
 # Ethernet and power
 The Ethernet cable and the 5V power supply is connected in their respective ports. 
 
+# Switches
+If no debugging is necessary then all the switches should be off. 
+
 <p align="center">
   <img width="803" height="604" src="https://github.com/acoustic-warfare/FPGA-sampling/blob/main/doc/pictures/zybo_setup.jpg">
 </p>  
