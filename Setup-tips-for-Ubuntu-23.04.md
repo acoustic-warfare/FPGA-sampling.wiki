@@ -2,7 +2,93 @@ There were various problems to setting up the computers to build the project and
 
 # Configure zsh and aactivator
 to be able to run .activate.sh automatically and make configure zsh with some nice features copy the following to .zshrc
+## New version
 
+``` Shell
+# Add .local/bin to path (python exec gets stored here)
+export PATH=/home/$USER/.local/bin:$PATH
+
+# Add GHDL to path
+export PATH=/usr/local/bin:$PATH
+
+# Set umaks to don't allow other user to write to your files
+umask 022
+
+# OH-MY-ZSH settings
+export ZSH="/home/$USER/.oh-my-zsh"
+ZSH_THEME="agnoster"
+HIST_STAMPS="yyyy-mm-dd"
+HYPHEN_INSENSITIVE="true"
+plugins=(git pip)
+source $ZSH/oh-my-zsh.sh
+
+# Activator
+eval "$(aactivator init)"
+
+# Terminal Start picture, just for fun
+# Terminal Start picture, just for fun
+python3 -c '
+from random import randint
+from os import get_terminal_size
+
+stripe_piece = "█"
+size = 1
+
+# Set colors
+rnd0 = randint(0, 255)
+rnd1 = randint(0, 255)
+color0 = lambda n: f"\033[38;5;{n}m"
+color1 = lambda n: f"\033[38;5;{n}m"
+stripe0 = [(color0(rnd0 + n % 256)) for n in range(get_terminal_size().columns // size)]
+stripe1 = [(color1(rnd1 + n % 256)) for n in range(get_terminal_size().columns // size)]
+
+# Print it
+for s in stripe0:
+    print(s + stripe_piece * size, end="")
+
+print("\033[0m")  # Reset color at the end
+
+text_to_center = "\033[1mIvar\033[0m"
+terminal_width = get_terminal_size().columns
+padding = (terminal_width - len(text_to_center)) // 2
+centered_text = " " * padding + text_to_center
+print(centered_text)
+
+for s in stripe1:
+    print(s + stripe_piece * size, end="")
+
+print("\033[0m")  # Reset color at the end
+'
+
+### ARCHIVE EXTRACTION
+# usage: ex <file>
+ex ()
+{
+  if [ -f "$1" ] ; then
+    case $1 in
+      *.tar.bz2)   tar xjf $1   ;;
+      *.tar.gz)    tar xzf $1   ;;
+      *.bz2)       bunzip2 $1   ;;
+      *.rar)       unrar x $1   ;;
+      *.gz)        gunzip $1    ;;
+      *.tar)       tar xf $1    ;;
+      *.tbz2)      tar xjf $1   ;;
+      *.tgz)       tar xzf $1   ;;
+      *.zip)       unzip $1     ;;
+      *.Z)         uncompress $1;;
+      *.7z)        7z x $1      ;;
+      *.deb)       ar x $1      ;;
+      *.tar.xz)    tar xf $1    ;;
+      *.tar.zst)   unzstd $1    ;;
+      *)           echo "'$1' cannot be extracted via ex()" ;;
+    esac
+  else
+    echo "'$1' is not a valid file"
+  fi
+}
+```
+
+## Old version
 ``` Shell
 # Add .local/bin to path (python exec gets stored here)
 export PATH=/home/$USER/.local/bin:$PATH
