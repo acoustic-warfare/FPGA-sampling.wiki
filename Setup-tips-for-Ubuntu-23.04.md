@@ -48,7 +48,7 @@ for s in stripe0:
 
 print("\033[0m")  # Reset color at the end
 
-text_to_center = "\033[1mIvar\033[0m"
+text_to_center = "\033[1m set_fun_text_here \033[0m"
 terminal_width = get_terminal_size().columns
 padding = (terminal_width - len(text_to_center)) // 2
 centered_text = " " * padding + text_to_center
