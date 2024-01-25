@@ -252,3 +252,14 @@ In setting.jason for user add:
         "GTK_PATH": ""
    }
 
+If it says something like this:
+Gtk-Message: 09:00:11.008: Failed to load module gail 
+Gtk-Message: 09:00:11.008: Failed to load module atk-bridge
+``` shell 
+sudo apt purge libatk-adaptor
+sudo reboot
+
+unset GTK_MODULES
+GTK_MODULES= gtkwave
+```
+
