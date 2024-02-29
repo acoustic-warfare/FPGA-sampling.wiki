@@ -252,6 +252,7 @@ In setting.jason for user add:
         "GTK_PATH": ""
    }
 ```
+or write in terminal unset GTK_PATH
 
 If it says something like this:
 Gtk-Message: 09:00:11.008: Failed to load module gail 
