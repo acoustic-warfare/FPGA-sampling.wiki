@@ -1,4 +1,39 @@
 There were various problems to setting up the computers to build the project and use Vivado. This is a list of some of the important and hard to find fixes that were made. 
+# Install zsh and acctivator
+## zsh
+sudo apt install zsh
+cat /etc/shells
+echo $SHELL
+command -v zsh
+command -v zsh | sudo tee -a /etc/shells
+sudo chsh -s $(which zsh) $USER
+
+## curl, git, more
+sudo apt install curl wget git
+sudo apt install htop
+
+## ohmyzsh
+sh -c "$(curl -fsSL https://raw.github.com/ohmyzsh/ohmyzsh/master/tools/install.sh)"
+git clone https://github.com/zsh-users/zsh-autosuggestions.git $ZSH_CUSTOM/plugins/zsh-autosuggestions
+git clone https://github.com/zsh-users/zsh-syntax-highlighting.git $ZSH_CUSTOM/plugins/zsh-syntax-highlighting
+
+## Powerline fonts
+sudo apt install fonts-powerline
+
+## aactivator
+install .deb file from github releases
+sudo apt install /home/ivar/Downloads/aactivator_2.0.0_all.deb
+sudo apt install pip
+sudo apt install mlocate
+sudo apt autoremove
+pip install --upgrade virtualenv
+Go to the project directory and run the last command:
+virtualenv -p python3 venv
+
+## RTL tools
+sudo apt install verilog
+sudo apt install gtkwave
+sudo apt install libcanberra-gtk-module libcanberra-gtk3-module
 
 # Configure zsh and aactivator
 to be able to run .activate.sh automatically and make configure zsh with some nice features copy the following to .zshrc
@@ -19,13 +54,12 @@ export ZSH="/home/$USER/.oh-my-zsh"
 ZSH_THEME="agnoster"
 HIST_STAMPS="yyyy-mm-dd"
 HYPHEN_INSENSITIVE="true"
-plugins=(git pip)
+plugins=(git pip zsh-autosuggestions zsh-syntax-highlighting)
 source $ZSH/oh-my-zsh.sh
 
 # Activator
 eval "$(aactivator init)"
 
-# Terminal Start picture, just for fun
 # Terminal Start picture, just for fun
 python3 -c '
 from random import randint
@@ -48,7 +82,7 @@ for s in stripe0:
 
 print("\033[0m")  # Reset color at the end
 
-text_to_center = "\033[1m set_fun_text_here \033[0m"
+text_to_center = "\033[1m Ivar_i_skolan \033[0m"
 terminal_width = get_terminal_size().columns
 padding = (terminal_width - len(text_to_center)) // 2
 centered_text = " " * padding + text_to_center
