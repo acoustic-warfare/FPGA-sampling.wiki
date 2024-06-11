@@ -256,6 +256,7 @@ sudo apt install libncurses5
 sudo apt install libtinfo5
 sudo apt install libncurses5-dev libncursesw5-dev
 sudo apt install ncurses-compat-libs
+sudo apt install libfuse2
 ```
     
 Remember to install board-files to vivado this can be found in the [user manual](https://github.com/acoustic-warfare/FPGA-sampling/wiki/User-Manual)
