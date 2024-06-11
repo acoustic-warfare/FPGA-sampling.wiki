@@ -1,26 +1,35 @@
 There were various problems to setting up the computers to build the project and use Vivado. This is a list of some of the important and hard to find fixes that were made. 
 # Install zsh and acctivator
 ## zsh
+``` Shell
 sudo apt install zsh
 cat /etc/shells
 echo $SHELL
 command -v zsh
 command -v zsh | sudo tee -a /etc/shells
 sudo chsh -s $(which zsh) $USER
+```
 
 ## curl, git, more
+``` Shell
 sudo apt install curl wget git
 sudo apt install htop
+```
 
 ## ohmyzsh
+``` Shell
 sh -c "$(curl -fsSL https://raw.github.com/ohmyzsh/ohmyzsh/master/tools/install.sh)"
 git clone https://github.com/zsh-users/zsh-autosuggestions.git $ZSH_CUSTOM/plugins/zsh-autosuggestions
 git clone https://github.com/zsh-users/zsh-syntax-highlighting.git $ZSH_CUSTOM/plugins/zsh-syntax-highlighting
+```
 
 ## Powerline fonts
+``` Shell
 sudo apt install fonts-powerline
+```
 
 ## aactivator
+``` Shell
 install .deb file from github releases
 sudo apt install /home/ivar/Downloads/aactivator_2.0.0_all.deb
 sudo apt install pip
@@ -29,11 +38,14 @@ sudo apt autoremove
 pip install --upgrade virtualenv
 Go to the project directory and run the last command:
 virtualenv -p python3 venv
+```
 
 ## RTL tools
+``` Shell
 sudo apt install verilog
 sudo apt install gtkwave
 sudo apt install libcanberra-gtk-module libcanberra-gtk3-module
+```
 
 # Configure zsh and aactivator
 to be able to run .activate.sh automatically and make configure zsh with some nice features copy the following to .zshrc
