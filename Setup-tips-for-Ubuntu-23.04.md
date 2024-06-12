@@ -232,5 +232,5 @@ VUNIT:
 ``` shell 
 git clone --recurse-submodules https://github.com/VUnit/vunit.git
 cd vunit
-python setup.py install
+python3 setup.py install
 ```
