@@ -134,119 +134,17 @@ ex ()
 }
 ```
 
-## Old version
-``` Shell
-# Add .local/bin to path (python exec gets stored here)
-export PATH=/home/$USER/.local/bin:$PATH
-
-# Add GHDL to path
-export PATH=/opt/ghdl/bin:$PATH
-
-# Set umaks to don't allow other user to write to your files
-umask 022
-
-# OH-MY-ZSH settings
-export ZSH="/home/$USER/.oh-my-zsh"
-ZSH_THEME="agnoster"
-HIST_STAMPS="yyyy-mm-dd"
-HYPHEN_INSENSITIVE="true"
-plugins=(git pip)
-source $ZSH/oh-my-zsh.sh
-
-# Activator
-eval "$(aactivator init)"
-
-# Terminal Start picture, just for fun
-python3 -c '
-from random import randint
-from os import get_terminal_size
-
-she = """
-  ██  ██   
-██████████ 
-  ██  ██   
-██████████ 
-  ██  ██   
-
-""".splitlines()
-
-bang = """
-██  
-██  
-██  
-
-██  
-""".splitlines()
-# Figure size
-size = len(she[1]) + len(bang[1])
-
-# Set colors
-rnd = randint(0, 255)
-color = lambda n: f"\033[38;5;{n}m"
-shebangs = [(color(rnd + n % 256), color(rnd + n*n-(n+2) % 256)) for n in range(get_terminal_size().columns // size)]
-
-# Print it
-for s, b in zip(she, bang): 
-  print(*("".join([n,s,m,b]) for n, m in shebangs), sep="")
-print("\033[0m")
-'
-
-### ARCHIVE EXTRACTION
-# usage: ex <file>
-ex ()
-{
-  if [ -f "$1" ] ; then
-    case $1 in
-      *.tar.bz2)   tar xjf $1   ;;
-      *.tar.gz)    tar xzf $1   ;;
-      *.bz2)       bunzip2 $1   ;;
-      *.rar)       unrar x $1   ;;
-      *.gz)        gunzip $1    ;;
-      *.tar)       tar xf $1    ;;
-      *.tbz2)      tar xjf $1   ;;
-      *.tgz)       tar xzf $1   ;;
-      *.zip)       unzip $1     ;;
-      *.Z)         uncompress $1;;
-      *.7z)        7z x $1      ;;
-      *.deb)       ar x $1      ;;
-      *.tar.xz)    tar xf $1    ;;
-      *.tar.zst)   unzstd $1    ;;
-      *)           echo "'$1' cannot be extracted via ex()" ;;
-    esac
-  else
-    echo "'$1' is not a valid file"
-  fi
-}
-```
-
 Download aactivator from github.
 When entering the project folder it might say cowardly refucing when trying to run the .activate.sh the run this command:
 ``` shell 
 chmod -R og-w $HOME
 ```
 
-
-# Some commands to help with python and venv
-``` shell 
-sudo apt install wget build-essential libncursesw5-dev libssl-dev \
-libsqlite3-dev tk-dev libgdbm-dev libc6-dev libbz2-dev libffi-dev zlib1g-dev
-
-sudo add-apt-repository ppa:deadsnakes/ppa
-
-sudo apt install python3.11
-
-sudo apt install python3.11-venv
-
-python3 -m venv venv 
-
-sudo apt install pipx
-pipx ensurepath
-```
-
 To install with pip in venv example: 
 ``` shell 
 ./venv/bin/pip install numpy
 ```
+
 # Vivado install tips
 If Vivado downlad gets stuck on device list use the following commands:
 ``` shell 
@@ -263,7 +161,6 @@ Remember to install board-files to vivado this can be found in the [user manual]
 Some folders might need chmod 777 for all of this to work. 
 
 Remember to also install cable-drives this too can be found in the [user manual](https://github.com/acoustic-warfare/FPGA-sampling/wiki/User-Manual)
-
 
 # GHDL
 This seems to work
@@ -313,4 +210,27 @@ unset GTK_MODULES
 GTK_MODULES= gtkwave
 ```
 
+# 2024 simulation tools install
+GTK-Wave:
+``` shell 
+sudo apt install gtkwave
+```
 
+GHDL:
+Download: [v4.1.0](https://github.com/ghdl/ghdl/releases/tag/v4.1.0) ghdl-gha-ubuntu-22.04-mcode.tgz and extract the folder
+``` shell 
+sudo apt install gnat
+mv /home/$USER/Downloads/ghdl-gha-ubuntu-22.04-mcode/ /home/$USER/Downloads/ghdl/
+sudo mv /home/$USER/Downloads/ghdl /usr/lib
+mkdir /usr/lib/ghdl/mcode
+cp /usr/lib/ghdl/lib/ghdl /usr/lib/ghdl/mcode -r
+mv /usr/lib/ghdl/mcode/ghdl /usr/lib/ghdl/mcode
+mv /usr/lib/ghdl/mcode/ghdl /usr/lib/ghdl/mcode/vhdl
+```
+
+VUNIT:
+``` shell 
+git clone --recurse-submodules https://github.com/VUnit/vunit.git
+cd vunit
+python setup.py install
+```
