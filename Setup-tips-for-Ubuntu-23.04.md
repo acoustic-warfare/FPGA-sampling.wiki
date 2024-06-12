@@ -52,7 +52,7 @@ to be able to run .activate.sh automatically and make configure zsh with some ni
 ## New version
 
 ``` Shell
-#Add deactivate
+# Add deactivate
 source <path_to_dir>/deactivate
 
 # Add .local/bin to path (python exec gets stored here)
