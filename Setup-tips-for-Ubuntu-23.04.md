@@ -52,14 +52,15 @@ to be able to run .activate.sh automatically and make configure zsh with some ni
 ## New version
 
 ``` Shell
-# Add deactivate
-source <path_to_dir>/deactivate
 
 # Add .local/bin to path (python exec gets stored here)
 export PATH=/home/$USER/.local/bin:$PATH
 
 # Add GHDL to path
 export PATH=/usr/local/bin:$PATH
+
+# Add FPGA-sampling to path
+export PATH=FPGA-sampling:$PATH
 
 # Set umaks to don't allow other user to write to your files
 umask 022
