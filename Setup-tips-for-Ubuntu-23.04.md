@@ -238,3 +238,21 @@ git clone --recurse-submodules https://github.com/VUnit/vunit.git
 cd vunit
 sudo python3 setup.py install
 ```
+
+# Docker and tftp
+clone bemaforing-lk
+download Docker
+
+start docker:
+``` shell 
+cd /home/$USER/Projects/beamforming-lk/boot/
+sudo docker build -t tftpd .
+sudo docker run -it -d --rm --network=host -v /home/$USER/Projects/beamforming-lk/boot/tftp:/var/lib/tftpboot --name tftp-server tftpd
+cp /home/$USER/Projects/FPGA-sampling/pl/vivado_files/acoustic_warfare.runs/impl_1/aw_top.bit /home/$USER/Projects/beamforming-lk/boot/tftp/
+mv rftp/aw_top.bit bitstream
+```
+
+Kill docker
+``` shell 
+sudo docker kill tftp-server
+```
