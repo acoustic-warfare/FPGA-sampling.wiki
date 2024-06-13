@@ -248,8 +248,7 @@ start docker:
 cd /home/$USER/Projects/beamforming-lk/boot/
 sudo docker build -t tftpd .
 sudo docker run -it -d --rm --network=host -v /home/$USER/Projects/beamforming-lk/boot/tftp:/var/lib/tftpboot --name tftp-server tftpd
-cp /home/$USER/Projects/FPGA-sampling/pl/vivado_files/acoustic_warfare.runs/impl_1/aw_top.bit /home/$USER/Projects/beamforming-lk/boot/tftp/
-mv rftp/aw_top.bit bitstream
+cp /home/$USER/Projects/FPGA-sampling/pl/vivado_files/acoustic_warfare.runs/impl_1/aw_top.bit /home/$USER/Projects/beamforming-lk/boot/tftp/bitstream
 ```
 
 Kill docker
