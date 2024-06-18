@@ -13,15 +13,16 @@ Ethernet cable <br/>
 
 ## Software
 Required:  
-[Vivado 2017.4](https://www.xilinx.com/support/download/index.html/content/xilinx/en/downloadNav/vivado-design-tools/archive.html) other versions of Vivado will also work but have not been tested on. If you use Vivado 2020.1 or newer Vitis will be used instead of SDK and some changes might be needed. <br/>
+[Vivado 2022.1](https://www.xilinx.com/support/download/index.html/content/xilinx/en/downloadNav/vivado-design-tools/archive.html) AS WELL AS [Vivado 2017.4](https://www.xilinx.com/support/download/index.html/content/xilinx/en/downloadNav/vivado-design-tools/archive.html) other versions of Vivado will also work but have not been tested on. If you use Vivado 2020.1 or newer Vitis will be used instead of SDK and some changes might be needed. <br/>
 [SDK](https://www.xilinx.com/products/design-tools/legacy-tools/sdk.html) will be included in Vivado.  
+In this project Vivado 2017.4 will only be used for it's SDK to generate a .elf file and Vivado 2022.1 for building the bitstream. 
 
 [Zsh and Aactivator](https://github.com/acoustic-warfare/FPGA-sampling/wiki/Setup-tips-for-Ubuntu-23.04#configure-zsh-and-aactivator) for sourcing the project's environment. 
 
 Recommended:  
 [VSCode](https://code.visualstudio.com/Download) or other IDE  
 [WireShark](https://www.wireshark.org/#download) for finding bugs <br/>
-[GHDL, VUnit, GTKWave](https://github.com/acoustic-warfare/FPGA-sampling/wiki/Setup-tips-for-Ubuntu-23.04#ghdl) for testing. <br/>
+[GHDL, VUnit, GTKWave](https://github.com/acoustic-warfare/FPGA-sampling/wiki/Setup-tips-for-Ubuntu-23.04#install-simulation-tools) for testing. <br/>
 
 Other good [Set-up tips](https://github.com/acoustic-warfare/FPGA-sampling/wiki/Setup-tips-for-Ubuntu-23.04) can be found here. 
 
@@ -40,20 +41,9 @@ Other good [Set-up tips](https://github.com/acoustic-warfare/FPGA-sampling/wiki/
 Launching the project and generating a bitstream is slightly different depending on if you use the Zybo Z7-10 or the Z7-20. 
 
 ## Build on the Z7-20
-build.tcl script will handle all of the setup. The only thing you need to do is enter the project folder through the terminal and write in the terminal. 
-```
-build
-```
-After writing this, the creation-process will start and a bit-stream will be generated. This will take about 30 minutes. When SDK is launched the build is complete. 
+Build scripts will handle all of the setup. 
 
-# Creating the SDK project
-Now it is time to program the Zynq processor. To start open the "File" tab and chose "New" then "Application Project". Enter a project name and click "Next>", chose the "lwIP Echo Server" template and click "Finish". 
-
-When the project is created start by clicking the "Modify this BSP's Settings" it is located under the system.mss tabe. Then navigate trough the side tabs "Overview" then "standalone" and finally to "lwip141". Under this tabe locate the "temac_adapter_options" dropdown and change the "phy_link_speed" from "Autodetect(CONFIG_LINKSPEED_AUTODETECT)" to "1000 Mbps (CONFIG_LINKSPEED1000). This fixes a problem where the program gets stuck in an auto negotiation for the speed which seems to have problems with some versions of Linux. 
-
-To the create the source files for the UDP transmitter open "src" folder in the project and then deleting the "echo.c" file. Open the "main.c" file and replace the code with the code from [transmitter_axi_full.c](https://github.com/acoustic-warfare/FPGA-sampling/blob/main/ps/transmitter_axi_full.c) for AXI-Full (2 or more arrays) or [transmitter_axi_lite_old.c](https://github.com/acoustic-warfare/FPGA-sampling/blob/main/ps/transmitter_axi_lite_old.c) for AXI-Lite (1 array). 
-
-The first and most important thing to change in the main file is the ip of the receiving pc. We used 10.0.0.1 and then match it manually on the receiving computer instead to make the same program able to run on all PCs. 
+To have a correct setup for your receiving PC [main.c](https://github.com/acoustic-warfare/FPGA-sampling/blob/main/ps/main.c) the IP of if may need changes. We used 10.0.0.1 and then match it manually on the receiving computer instead to make the same program able to run on all PCs. 
 ``` C
 // ip of receiving pc
 IP4_ADDR(&ip_remote, 10, 0, 0, 1);
@@ -78,15 +68,17 @@ There are a few more parameters that can be good to know about but they do not n
     u32 frequency = 48828;
 ```
 
-The port is also set in the main file, later in the [UDP-receiver](https://github.com/acoustic-warfare/FPGA-sampling/blob/main/python_scripts/udp_reciever.py) it is important that the port number is the same. 
+The port is also set in the main file, later in the [UDP-receiver](https://github.com/acoustic-warfare/FPGA-sampling/blob/main/python_scripts/udp_receiver.py) it is important that the port number is the same. 
 ``` C
 u16_t Port = 21844;
 ``` 
 
-Last step is to open "platfrom_zynq.c" and remove line 133. The line is easy to find because it creates a compiling error. 
-``` C
-xemacpsif_resetrx_on_no_rxdata(echo_netif);
-```  
+When the IP has been configured, the only thing you need to do to is enter the project folder through the terminal and write in the terminal. 
+```
+build
+```
+After writing this, the creation-process will start and a bitstream will be generated. This will take about 30 minutes. 
+
 
 # Connecting the hardware 
 
@@ -98,15 +90,17 @@ The image highlights the important part of the Zybo that will be used to run thi
 1. The blue jumper in the top left corner is set to WALL, when using an external power source. 
 2. The other blue jumper in the top right corner is set to JTAG or SD, depending on if you program the FPGA over UDB or using a SD-card.  
 
-The Zybo also has integrated LED lights and switches which for this project has their own purpose: 
-* The four LEDs in the middle will indicate how full the FIFO cues are when the switch **sw3** is on, LD5 will turn green. 
-    * LD3 symbolizes empty
-    * LD2 almost empty
-    * LD1 almost full 
-    * LD0 full. 
-* To pad the data with a mic id (instead of 2's compliment) **sw0** should be on. To get confirmation turn sw3 on and LD5 will turn green and LD6 red. <br/>
-* To run with the generated simulated data instead of the array bitstream **sw1** should be on. To get confirmation turn sw3 on and LD5 as well as LD6 will turn green. 
-* To send a predetermined bit combination in the MUX instead of mic data **sw2** should be on. To get confirmation turn sw3 on and LD5 will turn green and LD6 blue. 
+The Zybo also has integrated LED lights, buttons and switches which for this project has their own purpose: 
+* The four LEDs in the middle will indicate how many delays the sampling should have. They are controlled by button 3 (btn3) and button 2 (btn2), shown to the lower middle on the image above. Button 2 increments an index by 1, meaning adding 1 delay to each sample. Button 3 decrements the amount of delays. Maximum 15 delays can be run, at startup 8 delays will be set. The LEDs indicates the amount of delays with bits, MSB is shown on ld3 and MSB on ld0. An example: the standard 8 delay will light up ld3 while ld2-0 remains off (bits 1000). 
+* The two RGB LEDs (above btn2, in a red box) will indicate how full the FIFO queues are: 
+    * LD6 being blue symbolizes empty
+    * LD6 being green symbolizes almost empty
+    * LD5 being red symbolizes almost full 
+    * LD5 being blue symbolizes full. 
+Mixing of colors can occur, such as purple (almost full and full) and cyan (almost empty and empty). 
+* To pad the data with a mic id (instead of 2's compliment) **sw0** should be on. 
+* To run with the generated simulated data instead of the array bitstream **sw1** should be on. 
+* Switch 3 (sw3) and switch 2 (sw2) are used to apply an ID to the FPGA, which is used when distributing the system to give them each a unique IP-address. ID's 0-3 can be applied by toggling the switches. They are set by bits, meaning sw3 indicates the MSB and sw2 LSB. An example: switch 3 on and switch 2 off will give the id 2 (bits 10)
 
 The switches can be combined to fit the purpose and are not compulsory for the sampling. 
 
