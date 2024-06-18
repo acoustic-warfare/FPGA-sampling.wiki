@@ -166,12 +166,12 @@ Some folders might need chmod 777 for all of this to work.
 Remember to also install cable-drives this too can be found in the [user manual](https://github.com/acoustic-warfare/FPGA-sampling/wiki/User-Manual). 
 
 # Install simulation tools 
-## GTK-Wave:
+## GTK-Wave
 ``` shell 
 sudo apt install gtkwave
 ```
 
-## GHDL:
+## GHDL
 Download: [v4.1.0](https://github.com/ghdl/ghdl/releases/tag/v4.1.0) ghdl-gha-ubuntu-22.04-mcode.tgz and extract the folder
 ``` shell 
 sudo apt install gnat
@@ -183,7 +183,7 @@ mv /usr/lib/ghdl/mcode/ghdl /usr/lib/ghdl/mcode
 mv /usr/lib/ghdl/mcode/ghdl /usr/lib/ghdl/mcode/vhdl
 ```
 
-## VUNIT:
+## VUNIT
 ``` shell 
 git clone --recurse-submodules https://github.com/VUnit/vunit.git
 cd vunit
