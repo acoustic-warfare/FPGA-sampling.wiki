@@ -1,5 +1,5 @@
 There were various problems to setting up the computers to build the project and use Vivado. This is a list of some of the important and hard to find fixes that were made. 
-# Install zsh and acctivator
+# Install zsh and aactivator
 ## zsh
 ``` Shell
 sudo apt install zsh
@@ -48,8 +48,7 @@ sudo apt install libcanberra-gtk-module libcanberra-gtk3-module
 ```
 
 # Configure zsh and aactivator
-to be able to run .activate.sh automatically and make configure zsh with some nice features copy the following to .zshrc
-## New version
+to be able to run .activate.sh automatically and make configure zsh with some nice features copy the following to .zshrc (located in the home directory): 
 
 ``` Shell
 
@@ -161,66 +160,18 @@ sudo apt install ncurses-compat-libs
 sudo apt install libfuse2
 ```
     
-Remember to install board-files to vivado this can be found in the [user manual](https://github.com/acoustic-warfare/FPGA-sampling/wiki/User-Manual)
+Remember to install board-files to vivado this can be found in the [user manual](https://github.com/acoustic-warfare/FPGA-sampling/wiki/User-Manual). 
 Some folders might need chmod 777 for all of this to work. 
 
-Remember to also install cable-drives this too can be found in the [user manual](https://github.com/acoustic-warfare/FPGA-sampling/wiki/User-Manual)
+Remember to also install cable-drives this too can be found in the [user manual](https://github.com/acoustic-warfare/FPGA-sampling/wiki/User-Manual). 
 
-# GHDL
-This seems to work
-Downlad GHDL 2.0.0 zip
-``` shell 
-mkdir ghdl-objs
-cd ghdl-objs
-./configure --prefix=/usr/local
-/home/USER_NAME/Downloads/ghdl-2.0.0/configure --disable-werro
-sudo chmod 777 -R /usr/local/include/ghdl    
-make (in the folder ghdl-objs)
-make install 
-``` 
-
-# VUnit
-Try removing venv and reinstall it whit GHDL.
-Download VUnit from source:
-``` shell 
-git clone --recurse-submodules https://github.com/VUnit/vunit.git
-python setup.py install (in the correct folder)
-```
-
-You can also try adding the following lines to run.py:
-``` python
-import sys
-sys.path.append("/home/toad/vunit/")
-```
-
-# GTKwave
-In setting.jason for user add:
-``` JSON
- "terminal.integrated.env.linux": {
-        "GTK_PATH": ""
-   }
-```
-or write in terminal: unset GTK_PATH
-
-If it says something like this:
-Gtk-Message: 09:00:11.008: Failed to load module gail 
-Gtk-Message: 09:00:11.008: Failed to load module atk-bridge
-
-``` shell 
-sudo apt purge libatk-adaptor
-sudo reboot
-
-unset GTK_MODULES
-GTK_MODULES= gtkwave
-```
-
-# 2024 simulation tools install
-GTK-Wave:
+# Install simulation tools 
+## GTK-Wave:
 ``` shell 
 sudo apt install gtkwave
 ```
 
-GHDL:
+## GHDL:
 Download: [v4.1.0](https://github.com/ghdl/ghdl/releases/tag/v4.1.0) ghdl-gha-ubuntu-22.04-mcode.tgz and extract the folder
 ``` shell 
 sudo apt install gnat
@@ -232,7 +183,7 @@ mv /usr/lib/ghdl/mcode/ghdl /usr/lib/ghdl/mcode
 mv /usr/lib/ghdl/mcode/ghdl /usr/lib/ghdl/mcode/vhdl
 ```
 
-VUNIT:
+## VUNIT:
 ``` shell 
 git clone --recurse-submodules https://github.com/VUnit/vunit.git
 cd vunit
@@ -240,18 +191,18 @@ sudo python3 setup.py install
 ```
 
 # Docker and tftp
-clone bemaforing-lk
-download Docker
+Clone the [beamforming_lk](https://github.com/acoustic-warfare/beamforming-lk) repo. 
 
-start docker:
+Download Docker using the [apt repository](https://docs.docker.com/engine/install/ubuntu/#install-using-the-repository). 
+
+Start docker:
 ``` shell 
 cd /home/$USER/Projects/beamforming-lk/boot/
 sudo docker build -t tftpd .
 sudo docker run -it -d --rm --network=host -v /home/$USER/Projects/beamforming-lk/boot/tftp:/var/lib/tftpboot --name tftp-server tftpd
-cp /home/$USER/Projects/FPGA-sampling/pl/vivado_files/acoustic_warfare.runs/impl_1/aw_top.bit /home/$USER/Projects/beamforming-lk/boot/tftp/bitstream
 ```
 
-Kill docker
+Kill docker: 
 ``` shell 
 sudo docker kill tftp-server
 ```
