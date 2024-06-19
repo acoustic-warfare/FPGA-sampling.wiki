@@ -206,3 +206,13 @@ Kill docker:
 ``` shell 
 sudo docker kill tftp-server
 ```
+
+# Minicom
+``` shell
+sudo apt-get install minicom
+sudo dmesg | grep tty
+```
+To run: 
+``` shell
+sudo minicom -b 115200 -o -D /dev/ttyUSB1
+```
