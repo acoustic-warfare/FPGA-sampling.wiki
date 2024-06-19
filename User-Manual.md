@@ -148,51 +148,7 @@ When running the receiver the user have to input the file name, whether the data
  
 The udp_receiver is now ready!
 
-# Startup procedure using JTAG
-
-First turn on the FPGA and open SDK. Make sure the blue jumper is set to JTAG. Then to simplify debugging connect the SDK serial-monitor for the connected Zybo. On Linux we first have to allow read and write ability by entering following command in the terminal. ttyUSB1 might have to be changed to the right port of the computer. 
-```
-sudo chmod 666 /dev/ttyUSB1
-```
-Then open the SDK serial-monitor and click the plus sign and chose the usb-port that the Zybo is connected to. If done correctly the SDK terminal for the serial-monitor will print "Connected to /dev/ttyUSB1 at 115200"
-
-Open the "Xilinx" tab, click "Program FPGA" and "Program". Now the "Done" LED should light up. The Done led means that the bitstream successfully transferred to the FPGA. 
-
-Make sure the Ethernet cable is connected between the FPGA and the PC. Then right click on the project folder in SDK and chose "Run As" and "1 Launch on Hardware (System Debugger)". This will program the Zynq processor on the Zybo. In SDK terminal the following will be printed. 
-
-``` C
------lwIP RAW Mode Demo Application ------
-WARNING: Not a Marvell or TI Ethernet PHY. Please verify the initialization sequence
-Start PHY autonegotiation 
-Waiting for PHY to complete autonegotiation.
-autonegotiation complete 
-link speed for phy address 1: 1000
-DHCP Timeout
-Configuring default IP of 192.168.1.75 
-Board IP: 192.168.1.75
-Netmask : 255.255.255.0
-Gateway : 192.168.1.1
-Setup DoneSuccess in UDP binding 
-Success in UDP connect 
-```
-After this is printed in the SDK terminal the ACT led should start blinking rapidly. LD2 and LD3 will turn on and LD0 and LD1 will turn off. This means that the FIFO is empty which means that the Ethernet communication is keeping up with the sampling frequency. 
-
-Before starting the UDP-receiver beware that it will create a text-file and write a lot of data. Therefore make sure to not run the program for more than a couple seconds to keep the files at manageable sizes. To start the receiver open the PS folder in a terminal and run the UDP-receiver.  
-
-The UDP receiver is now recording and saving the data to "new_sample_data.txt". To stop the receiver click ctrl+c in the terminal. If everything worked correctly the data in the text-file should consist of 68 columns and the 48818 rows per second of recorded data. The first and second column should be all ones, the third one is the sample frequency and the fourth a counter. The fifth to 68 column is the data.  
-
-# Startup procedure using SD-card
-The SD-card have to be flashed and a TFTP server have to be set up on the computer which can be found in the [zybo-rt-sampler](https://github.com/acoustic-warfare/zybo-rt-sampler) repository. Then two files have to be copied from the project to the /data/tftp/ folder the first is the bitstream using the following command:
-``` Shell
-cp /home/USER_NAME/PROJECT_LOCATION/FPGA-sampling/pl/vivado_files/acoustic_warfare.runs/impl_1/aw_top.bit bitstream
-```
-The we also have to copy over a file containing the C program (the UDP transmitter) which can be done using:
-``` Shell
-cp /home/USER_NAME/PROJECT_LOCATION/FPGA-sampling/pl/vivado_files/acoustic_warfare.sdk/SDK_PROJECT_NAME/Debug/SDK_PROJECT_NAME.elf ps.elf
-```
-It is important that the bitstream file have the name "bitstream" and the PS file "ps.elf" for this to work. After doing this simply plug in  the FPGA and turn it on, after a few seconds the FPGA should program using the files in the /data/tftp/ folder and start sending data. The ACT LED will blink rapidly.
-
-# Startup procedure using Docker (RECOMMENDED) 
+# Startup procedure (using Docker) 
 Have the Ethernet cable is connected between the FPGA and the PC as well as the power supply. 
 
 Running the `build` command will name the generated .bit file (aw_top.bit) as **bitstream** an place it in the beamforming_lk/boot/tftp directory, as well as the generated .elf file (aw_udp_ps.elf), which needs the name **ps.elf**. If this didn't occur automatically these files need to be moved and renamed as above. 
@@ -230,11 +186,11 @@ If Vivado is unable to configure the Zynq block in the block design this can be 
 
 ### Vivado crashing when trying to generate a bit-stream
 
-A solution for this problem has not been found. Try again and set "Number of jobs" to one in Vivado or in build.tcl. 
+A solution for this problem has not been found. Try again and set "Number of jobs" to 1 in Vivado or in [build_axi_full.tcl](https://github.com/acoustic-warfare/FPGA-sampling/blob/main/pl/scripts/build_axi_full/build_axi_full.tcl), on line 66. 
 
 ## No data received  
 
-If "new_sample_data.txt" (generated from "udp_receiver.py")is empty a good first step is to see if the computer is receiving any UDP-packets. The recommended tool for this is WireShark which will display all the packets received by the computer. If there are no packages showing up here when running the FPGA there is a problem with the UDP-transmitter. A good first test is to do a [UDP-ping test](https://xilinx-wiki.atlassian.net/wiki/spaces/A/pages/18842073/Zynq-7000+AP+SoC+Benchmarking+debugging+-+Ethernet+Tech+Tip). If there is no contact with the FPGA try just a [Hello World test](https://www.centennialsoftwaresolutions.com/post/run-hello-world-on-a-zc702) to see that the Zynq processor is configured correctly. 
+If "new_sample_data.txt" (generated from "udp_receiver.py") is empty a good first step is to see if the computer is receiving any UDP-packets. The recommended tool for this is WireShark which will display all the packets received by the computer. If there are no packages showing up here when running the FPGA there is a problem with the UDP-transmitter. A good first test is to do a [UDP-ping test](https://xilinx-wiki.atlassian.net/wiki/spaces/A/pages/18842073/Zynq-7000+AP+SoC+Benchmarking+debugging+-+Ethernet+Tech+Tip). If there is no contact with the FPGA try just a [Hello World test](https://www.centennialsoftwaresolutions.com/post/run-hello-world-on-a-zc702) to see that the Zynq processor is configured correctly. 
 
 If there are packets received by WireShark but no data in the "new_sample_data.txt" file then it is probably a receiver problem. Start by checking that the port in "udp_receiver.py" is the same as in "transmitter_axi_full.c". Else the problem is more likely caused by a firewall or something similar. 
 
