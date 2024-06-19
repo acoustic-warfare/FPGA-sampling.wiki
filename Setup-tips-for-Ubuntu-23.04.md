@@ -162,7 +162,7 @@ sudo apt install ncurses-compat-libs
 sudo apt install libfuse2
 ```
     
-Remember to install board-files to vivado this can be found in the [user manual](https://github.com/acoustic-warfare/FPGA-sampling/wiki/User-Manual). 
+Remember to install board-files to Vivado this can be found in the [user manual](https://github.com/acoustic-warfare/FPGA-sampling/wiki/User-Manual). 
 Some folders might need chmod 777 for all of this to work. 
 
 Remember to also install cable-drives this too can be found in the [user manual](https://github.com/acoustic-warfare/FPGA-sampling/wiki/User-Manual). 
