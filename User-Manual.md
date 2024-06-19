@@ -14,7 +14,7 @@ Ethernet cable <br/>
 ## Software
 Required:  
 [Vivado 2022.1](https://www.xilinx.com/support/download/index.html/content/xilinx/en/downloadNav/vivado-design-tools/archive.html) AS WELL AS [Vivado 2017.4](https://www.xilinx.com/support/download/index.html/content/xilinx/en/downloadNav/vivado-design-tools/archive.html) other versions of Vivado will also work but have not been tested on. If you use Vivado 2020.1 or newer Vitis will be used instead of SDK and some changes might be needed. <br/>
-[SDK](https://www.xilinx.com/products/design-tools/legacy-tools/sdk.html) will be included in Vivado.  
+[SDK](https://www.xilinx.com/products/design-tools/legacy-tools/sdk.html) will be included in Vivado 2017.4.  
 In this project Vivado 2017.4 will only be used for it's SDK to generate a .elf file and Vivado 2022.1 for building the bitstream. 
 
 [Zsh and Aactivator](https://github.com/acoustic-warfare/FPGA-sampling/wiki/Setup-tips-for-Ubuntu-23.04#configure-zsh-and-aactivator) for sourcing the project's environment. 
@@ -149,15 +149,17 @@ When running the receiver the user have to input the file name, whether the data
 The udp_receiver is now ready!
 
 # Startup procedure (using Docker) 
-Have the Ethernet cable is connected between the FPGA and the PC as well as the power supply. 
+Have the Ethernet cable connected between the FPGA and the PC, as well as the power supply. 
 
 Running the `build` command will name the generated .bit file (aw_top.bit) as **bitstream** an place it in the beamforming_lk/boot/tftp directory, as well as the generated .elf file (aw_udp_ps.elf), which needs the name **ps.elf**. If this didn't occur automatically these files need to be moved and renamed as above. 
 * aw_top.bit is in /home/$USER/PROJECT_LOCATION/FPGA-sampling/pl/vivado_files/acoustic_warfare.runs/impl_1 
 * aw_udp_ps.elf is in /home/$USER/PROJECT_LOCATION/FPGA-sampling/pl/vivado_files/acoustic_warfare.sdk/aw_udp_ps/Debug/aw_udp_ps.elf
-The renaming to bitstream and ps.elf is crucial for running. 
 
-`build` will also build and run Docker (if not already set up), as tftp-server. 
+The renaming to bitstream and ps.elf and placing them in the beamforming_lk/boot/tftp directory is crucial for running. 
 
+`build` will also build and run Docker (if not already set up), tftp-server. 
+
+## Minicom
 If you want to read data from a serial port, make sure to have [minicom](https://github.com/acoustic-warfare/FPGA-sampling/wiki/Setup-tips-for-Ubuntu-23.04#minicom) installed and a Micro USB cable connected between the board and PS, and run: 
 `sudo minicom -b 115200 -o -D /dev/ttyUSB1`
 
