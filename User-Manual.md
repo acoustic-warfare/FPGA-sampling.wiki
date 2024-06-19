@@ -91,7 +91,7 @@ The image highlights the important part of the Zybo that will be used to run thi
 2. The other blue jumper in the top right corner is set to JTAG or SD, depending on if you program the FPGA over UDB or using a SD-card.  
 
 The Zybo also has integrated LED lights, buttons and switches which for this project has their own purpose: 
-* The four LEDs in the middle will indicate how many delays the sampling should have. They are controlled by button 3 (btn3) and button 2 (btn2), shown to the lower middle on the image above. Button 2 increments an index by 1, meaning adding 1 delay to each sample. Button 3 decrements the amount of delays. Maximum 15 delays can be run, at startup 8 delays will be set. The LEDs indicates the amount of delays with bits, MSB is shown on ld3 and MSB on ld0. An example: the standard 8 delay will light up ld3 while ld2-0 remains off (bits 1000). 
+* The four LEDs in the middle will indicate how many delays the sampling should have. They are controlled by button 3 (btn3) and button 2 (btn2), shown to the lower middle on the image above. Button 2 increments an index by 1, meaning adding 1 delay to each sample. Button 3 decrements the amount of delays. Maximum 15 delays can be run, at startup 8 delays will be set. The LEDs 0-3 indicates the amount of delays with bits, MSB is shown on ld3 and MSB on ld0. An example: the standard 8 delay will light up ld3 while ld2-0 remains off (bits 1000). 
 * The two RGB LEDs (above btn2, in a red box) will indicate how full the FIFO queues are: 
     * LD6 being blue symbolizes empty
     * LD6 being green symbolizes almost empty
@@ -100,7 +100,7 @@ The Zybo also has integrated LED lights, buttons and switches which for this pro
 Mixing of colors can occur, such as purple (almost full and full) and cyan (almost empty and empty). 
 * To pad the data with a mic id (instead of 2's compliment) **sw0** should be on. 
 * To run with the generated simulated data instead of the array bitstream **sw1** should be on. 
-* Switch 3 (sw3) and switch 2 (sw2) are used to apply an ID to the FPGA, which is used when distributing the system to give them each a unique IP-address. ID's 0-3 can be applied by toggling the switches. They are set by bits, meaning sw3 indicates the MSB and sw2 LSB. An example: switch 3 on and switch 2 off will give the id 2 (bits 10)
+* Switch 3 (sw3) and switch 2 (sw2) are used to apply an ID to the FPGA, which is used when distributing the system to give them each a unique IP-address. ID's 0-3 can be applied by toggling the switches. They are set by bits, meaning sw3 indicates the MSB and sw2 LSB. An example: switch 3 on and switch 2 off will give the id 2 (bits 10). Giving each FPGA their own IP-address happens in [main.c](https://github.com/acoustic-warfare/FPGA-sampling/blob/main/ps/main.c). 
 
 The switches can be combined to fit the purpose and are not compulsory for the sampling. 
 
@@ -156,7 +156,7 @@ sudo chmod 666 /dev/ttyUSB1
 ```
 Then open the SDK serial-monitor and click the plus sign and chose the usb-port that the Zybo is connected to. If done correctly the SDK terminal for the serial-monitor will print "Connected to /dev/ttyUSB1 at 115200"
 
-Open the "Xilinx" tab, click "Program FPGA" and "Program". Now the "Done", "LD0" and "LD1" LEDs should light up. The Done led means that the bit-stream successfully transferred to the FPGA. The LD1 means that the FIFOs are almost full and LD0 that they are also completely full. 
+Open the "Xilinx" tab, click "Program FPGA" and "Program". Now the "Done" LED should light up. The Done led means that the bitstream successfully transferred to the FPGA. 
 
 Make sure the Ethernet cable is connected between the FPGA and the PC. Then right click on the project folder in SDK and chose "Run As" and "1 Launch on Hardware (System Debugger)". This will program the Zynq processor on the Zybo. In SDK terminal the following will be printed. 
 
@@ -190,7 +190,20 @@ The we also have to copy over a file containing the C program (the UDP transmitt
 ``` Shell
 cp /home/USER_NAME/PROJECT_LOCATION/FPGA-sampling/pl/vivado_files/acoustic_warfare.sdk/SDK_PROJECT_NAME/Debug/SDK_PROJECT_NAME.elf ps.elf
 ```
-It is important that the bitstream file have the name "bitstream" and the PS file "ps.elf" for this to work. After doing this simply plug in  the FPGA and turn it on, after a few seconds the FPGA should program using the files in the /data/tftp/ folder and start sending data. The ACT LED will blink rapidly. 
+It is important that the bitstream file have the name "bitstream" and the PS file "ps.elf" for this to work. After doing this simply plug in  the FPGA and turn it on, after a few seconds the FPGA should program using the files in the /data/tftp/ folder and start sending data. The ACT LED will blink rapidly.
+
+# Startup procedure using Docker (RECOMMENDED) 
+Have the Ethernet cable is connected between the FPGA and the PC as well as the power supply. 
+
+Running the `build` command will name the generated .bit file (aw_top.bit) as **bitstream** an place it in the beamforming_lk/boot/tftp directory, as well as the generated .elf file (aw_udp_ps.elf), which needs the name **ps.elf**. If this didn't occur automatically these files need to be moved and renamed as above. 
+* aw_top.bit is in /home/$USER/PROJECT_LOCATION/FPGA-sampling/pl/vivado_files/acoustic_warfare.runs/impl_1 
+* aw_udp_ps.elf is in /home/$USER/PROJECT_LOCATION/FPGA-sampling/pl/vivado_files/acoustic_warfare.sdk/aw_udp_ps/Debug/aw_udp_ps.elf
+The renaming to bitstream and ps.elf is crucial for running. 
+
+`build` will also build and run Docker (if not already set up), as tftp-server. 
+
+If you want to read data from a serial port, make sure to have [minicom](https://github.com/acoustic-warfare/FPGA-sampling/wiki/Setup-tips-for-Ubuntu-23.04#minicom) installed and a Micro USB cable connected between the board and PS, and run: 
+`sudo minicom -b 115200 -o -D /dev/ttyUSB1`
 
 # Process and analyze the data
 
