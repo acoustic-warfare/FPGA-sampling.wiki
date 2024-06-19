@@ -149,6 +149,8 @@ To install with pip in venv example:
 ```
 
 # Vivado install tips
+Vivado should be installed in the /tools directory. 
+
 If Vivado downlad gets stuck on device list use the following commands:
 ``` shell 
 apt update
