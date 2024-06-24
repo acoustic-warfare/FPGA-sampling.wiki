@@ -1,4 +1,4 @@
-Welcome to the Acoustic Warfare FPGA-samling wiki!
+Welcome to the Acoustic Warfare FPGA-sampling wiki!
 
 
 A complete guide on how to set up the project can be found under [User Manual](User-Manual). 
