@@ -88,20 +88,16 @@ The image highlights the important part of the Zybo that will be used to run thi
 2. The other blue jumper in the top right corner is set to JTAG or SD, depending on if you program the FPGA over UDB or using a SD-card.  
 
 The Zybo also has integrated LED lights, buttons and switches which for this project has their own purpose: 
-* The four LEDs in the middle will indicate how many delays the sampling should have. They are controlled by button 3 (btn3) and button 2 (btn2), shown to the lower middle on the image above. Button 2 increments an index by 1, meaning adding 1 delay to each sample. Button 3 decrements the amount of delays. Maximum 15 delays can be run, at startup 8 delays will be set. The LEDs 0-3 indicates the amount of delays with bits, MSB is shown on ld3 and MSB on ld0. An example: the standard 8 delay will light up ld3 while ld2-0 remains off (bits 1000). 
-* Button 1 (btn1) sets the program in different states. At startup the program will run on real data with 2-compliment padding (standard). With one press the program will run a simulated array where the padding is of mic id's. The RBG LED's (ld5 and ld6) will both light red. By pressing btn1 again the state will enter real data where any padding is of mic id's. The RBG LED's ld5 and ld6 will both light yellow. By pressing the button a third time the standard state of real data with two compliment padding will run.  
-* The two RGB LEDs (above btn2, in a red box) will indicate how full the FIFO queues are: 
+* The four LEDs in the middle will indicate how many delays the sampling should have. They are controlled by button 3 (**btn3**) and button 2 (**btn2**), shown to the lower middle on the image above. Button 2 increments an index by 1, meaning adding 1 delay to each sample. Button 3 decrements the amount of delays. Maximum 15 delays can be run, at startup 8 delays will be set. The LEDs 0-3 indicates the amount of delays with bits, MSB is shown on ld3 and MSB on ld0. An example: the standard 8 delay will light up ld3 while ld2-0 remains off (bits 1000). 
+* Button 1 (**btn1**) sets the program in different states. At startup the program will run on real data with 2-compliment padding (standard). With one press the program will run a simulated array where the padding is of mic id's. The RBG LED's (ld5 and ld6) will both light red. By pressing btn1 again the state will enter real data where any padding is of mic id's. The RBG LED's ld5 and ld6 will both light yellow. By pressing the button a third time the standard state of real data with two compliment padding will run.  
+* The two RGB LEDs (above btn2, in a red box, **ld5** and **ld6**) will indicate how full the FIFO queues are: 
     * LD6 being blue symbolizes empty
     * LD6 being green symbolizes almost empty
     * LD5 being red symbolizes almost full 
     * LD5 being blue symbolizes full. 
 Mixing of colors can occur, such as purple (almost full and full) and cyan (almost empty and empty). 
-* Switch 1 (sw1) and switch 0 (sw0)...
-* To pad the data with a mic id (instead of 2's compliment) **sw0** should be on. 
-* To run with the generated simulated data instead of the array bitstream **sw1** should be on. 
-* Switch 3 (sw3) and switch 2 (sw2) are used to apply an ID to the FPGA, which is used when distributing the system to give them each a unique IP-address. ID's 0-3 can be applied by toggling the switches. They are set by bits, meaning sw3 indicates the MSB and sw2 LSB. An example: switch 3 on and switch 2 off will give the id 2 (bits 10). Giving each FPGA their own IP-address happens in [main.c](https://github.com/acoustic-warfare/FPGA-sampling/blob/main/ps/main.c). 
-
-The switches can be combined to fit the purpose and are not compulsory for the sampling. 
+* Switch 1 (**sw1**) and Switch 0 (**sw0**) is set depending on the number of arrays connected to the FPGA. They are set by bits, meaning sw1 indicates MSB and sw0 LSB. +1 is always added so bits 00 will not set the number of arrays to 0, but 1 instead, meaning we can have 1-4 arrays. An example: if switch 1 on and switch 0 off data will be gathered from 2 arrays (bits 10 = 1, + 1 = 2). 
+* Switch 3 (**sw3**) and switch 2 (**sw2**) are used to apply an ID to the FPGA, which is used when distributing the system to give them each a unique IP-address. ID's 0-3 can be applied by toggling the switches. They are set by bits, meaning sw3 indicates the MSB and sw2 LSB. An example: switch 3 on and switch 2 off will give the id 2 (bits 10). Giving each FPGA their own IP-address happens in [main.c](https://github.com/acoustic-warfare/FPGA-sampling/blob/main/ps/main.c). 
 
 When the program is running and sending UDP-packets the LED LINK will blink slowly and ACT should blink rapidly, they are placed by the Ethernet port.  
 
