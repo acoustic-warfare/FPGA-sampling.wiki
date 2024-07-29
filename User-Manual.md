@@ -112,6 +112,8 @@ build --vivado_gui       Open Vivado gui
 build --sdk_gui          Open SDK gui    
 ```
 
+The latest version of bitstream and ps.elf file can also be found in the [releses](https://github.com/acoustic-warfare/FPGA-sampling/releases) which means `build can be skipped. Just make sure to have the files in the correct folder and the docker container running, read more about it in the [beamforming repo](https://github.com/acoustic-warfare/beamforming-lk/tree/main/boot).
+
 # Run everything
 After connecting the hardware, setting up the bitstream, ps.elf and the tftp docker container, all that remains is turning on the Zybo board. When the program is running and sending UDP-packets correctly the LED LINK will blink slowly and ACT should blink rapidly, they are placed by the Ethernet port.
 
