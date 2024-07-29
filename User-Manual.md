@@ -36,6 +36,9 @@ Other good [Set-up tips](https://github.com/acoustic-warfare/FPGA-sampling/wiki/
 
 [Follow this link for guide on cloning repository](https://docs.github.com/en/repositories/creating-and-managing-repositories/cloning-a-repository#cloning-a-repository).  
 
+## Beamforming lk
+To run the complete system with the beamforming make sure to clone the [beamforming-lk](https://github.com/acoustic-warfare/beamforming-lk.git) repo in the same folder as [FPGA-sampling](https://github.com/acoustic-warfare/FPGA-sampling.git).
+
 
 # Zybo Z7 info
 Launching the project and generating a bitstream is slightly different depending on if you use the Zybo Z7-10 or the Z7-20. This wiki explains the process for the Z7-20.
