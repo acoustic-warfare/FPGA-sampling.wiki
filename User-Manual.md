@@ -37,45 +37,8 @@ Other good [Set-up tips](https://github.com/acoustic-warfare/FPGA-sampling/wiki/
 [Follow this link for guide on cloning repository](https://docs.github.com/en/repositories/creating-and-managing-repositories/cloning-a-repository#cloning-a-repository).  
 
 
-# Build the project
-Launching the project and generating a bitstream is slightly different depending on if you use the Zybo Z7-10 or the Z7-20. 
-
-## Build on the Z7-20
-Build scripts will handle all of the setup. 
-
-To have a correct setup for your receiving PC [main.c](https://github.com/acoustic-warfare/FPGA-sampling/blob/main/ps/main.c) the IP of if may need changes. We used 10.0.0.1 and then match it manually on the receiving computer instead to make the same program able to run on all PCs. 
-``` C
-// ip of receiving pc
-IP4_ADDR(&ip_remote, 10, 0, 0, 1);
-```  
-Recommended configuration of receiving PCs IP-address
-``` Shell
-IPv4 addr: 10.0.0.1 
-NET-MASK:  255.255.255.0
-GATEWAY:   192.168.1.1
-```
-
-There are a few more parameters that can be good to know about but they do not need to be changed for the program to work. 
-``` C
-    // set number of 32bit slots in payload_header
-    u32 payload_header_size = 2;
-
-    // constants that will be sent in payload_header
-    u32 protocol_ver = 2;
-    u32 frequency = 48828;
-```
-
-The port is also set in the main file, later in the [UDP-receiver](https://github.com/acoustic-warfare/FPGA-sampling/blob/main/python_scripts/udp_receiver.py) it is important that the port number is the same. 
-``` C
-u16_t Port = 21844;
-``` 
-
-When the IP has been configured, the only thing you need to do to is enter the project folder through the terminal and write in the terminal. 
-```
-build
-```
-After writing this, the creation-process will start and a bitstream will be generated. This will take about 30 minutes. 
-
+# Zybo Z7 info
+Launching the project and generating a bitstream is slightly different depending on if you use the Zybo Z7-10 or the Z7-20. This wiki explains the process for the Z7-20.
 
 # Connecting the hardware 
 
@@ -123,30 +86,16 @@ To run the program with 4 arrays they need to be placed adjacent to each other w
 </p>  
 
 
-
-# Setup of UDP receiver 
-
-First you might need to disable the firewall to be able to receive UDP packets from the FPGA. [Linux](https://linuxconfig.org/how-to-enable-disable-firewall-on-ubuntu-18-04-bionic-beaver-linux),  [Windows](https://support.microsoft.com/en-us/windows/turn-microsoft-defender-firewall-on-or-off-ec0844f7-aebd-0583-67fe-601ecf5d774f)  
-
-Make sure the port in the receiver is the same as in transmitter.  
-Receiver (udp_reciever.py):
-``` C
-UDP_PORT = 21844
-```  
-  
-Transmitter (main.c in SDK):
-``` C
-u16_t Port = 21844;
-```
-
-When running the receiver the user have to input the file name, whether the data should be saved as a txt or bit file and the recording length. If saved as a txt the data will be printed in rows that make it easy to debug and find errors in the sampling. However to listen to the sound the data have to be recorded to a bit file that can later be played using the sound_player.py. 
- 
-The udp_receiver is now ready!
-
 # Startup procedure (using Docker) 
+Build scripts will handle all of the setup. 
+
 Have the Ethernet cable connected between the FPGA and the PC, as well as the power supply. 
 
-Running the `build` command will name the generated .bit file (aw_top.bit) as **bitstream** an place it in the beamforming_lk/boot/tftp directory, as well as the generated .elf file (aw_udp_ps.elf), which needs the name **ps.elf**. If this didn't occur automatically these files need to be moved and renamed as above. 
+Running the 
+```
+build
+`` 
+command will name the generated .bit file (aw_top.bit) as **bitstream** an place it in the beamforming_lk/boot/tftp directory, as well as the generated .elf file (aw_udp_ps.elf), which needs the name **ps.elf**. If this didn't occur automatically these files need to be moved and renamed as above. 
 * aw_top.bit is in /home/$USER/PROJECT_LOCATION/FPGA-sampling/pl/vivado_files/acoustic_warfare.runs/impl_1 
 * aw_udp_ps.elf is in /home/$USER/PROJECT_LOCATION/FPGA-sampling/pl/vivado_files/acoustic_warfare.sdk/aw_udp_ps/Debug/aw_udp_ps.elf
 
@@ -154,13 +103,45 @@ The renaming to bitstream and ps.elf and placing them in the beamforming_lk/boot
 
 `build` will also build and run Docker (if not already set up), tftp-server. 
 
-## Minicom
+There are alternative builds to run if you have partial parts for the program (ex bitstream but no .elf)
+```
+build --skip_vivado      Skip Vivado tasks (bitstream)
+build --skip_sdk         Skip SDK tasks (.elf)
+build --skip_docker      Skip setting up Docker (tftp)
+build --vivado_gui       Open Vivado gui    
+build --sdk_gui          Open SDK gui    
+```
+
+# Run everything
+After connecting the hardware, setting up the bitstream, ps.elf and the tftp docker container, all that remains is turning on the Zybo board. When the program is running and sending UDP-packets correctly the LED LINK will blink slowly and ACT should blink rapidly, they are placed by the Ethernet port.
+
+# Process and analyze the data
+To have a correct setup for your receiving PC [main.c](https://github.com/acoustic-warfare/FPGA-sampling/blob/main/ps/main.c) the IP of if may need changes. We used 10.0.0.1 and then match it manually on the receiving computer instead to make the same program able to run on all PCs. 
+``` C
+// ip of receiving pc
+IP4_ADDR(&ip_remote, 10, 0, 0, 1);
+```  
+Recommended configuration of receiving PCs IP-address
+``` Shell
+IPv4 addr: 10.0.0.1 
+NET-MASK:  255.255.255.0
+GATEWAY:   192.168.1.2
+```
+
+The port is also set in the main file. If wanting to run the repo's receiver (or any other receiver), [UDP-receiver](https://github.com/acoustic-warfare/FPGA-sampling/blob/main/python_scripts/udp_receiver.py) it is important that the port number matches the relevant port. Depending on the amount of FPGA's you wish to run with, match with an id (set in [Connecting the hardware](https://github.com/acoustic-warfare/FPGA-sampling/wiki/User-Manual/_edit#connecting-the-hardware)). 
+
+The system can take at most 4 FPGAs, where:
+* Id 0 => IP-address 192.168.1.75 and port 21875
+* Id 1 => IP-address 192.168.1.76 and port 21876
+* Id 2 => IP-address 192.168.1.77 and port 21877
+* Id 3 => IP-address 192.168.1.78 and port 21878
+
+## Read from serial port
 If you want to read data from a serial port, make sure to have [minicom](https://github.com/acoustic-warfare/FPGA-sampling/wiki/Setup-tips-for-Ubuntu-23.04#minicom) installed and a Micro USB cable connected between the board and PS, and run: 
 `sudo minicom -b 115200 -o -D /dev/ttyUSB1`
 
-# Process and analyze the data
-
-The python script "udp_receiver.py" has two purposes. 
+## User python receiver
+The python script "python_scripts/udp_receiver.py" has two purposes. 
 1.  It can be used to check the bits sent from the FPGA in a txt file. This can be helpful to see if everything is timed correctly as patterns will appear if there are problems with the delay. 
 2. It created an audio file to be used in other python scrips to analyze data. 
 
