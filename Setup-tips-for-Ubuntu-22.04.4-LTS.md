@@ -31,7 +31,7 @@ sudo apt install fonts-powerline
 ## aactivator
 ``` Shell
 install .deb file from github releases
-sudo apt install /home/ivar/Downloads/aactivator_2.0.0_all.deb
+sudo apt install /home/$USER/Downloads/aactivator_2.0.0_all.deb
 sudo apt install pip
 sudo apt install mlocate
 sudo apt autoremove
@@ -97,7 +97,7 @@ for s in stripe0:
 
 print("\033[0m")  # Reset color at the end
 
-text_to_center = "\033[1m Ivar_i_skolan \033[0m"
+text_to_center = "\033[1m SKRIV NÅGOT ROLIGT HÄR :) \033[0m"
 terminal_width = get_terminal_size().columns
 padding = (terminal_width - len(text_to_center)) // 2
 centered_text = " " * padding + text_to_center
