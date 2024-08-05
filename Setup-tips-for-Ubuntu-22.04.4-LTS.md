@@ -145,8 +145,9 @@ chmod -R og-w $HOME
 
 To install with pip in venv example: 
 ``` shell 
-./venv/bin/pip install numpy
+./.venv/bin/pip install numpy
 ```
+You can also add them to the requirements.txt, delete the .venv, exit the project from a terminal and then enter it again. This will also install the required package for every one else cloning the project. 
 
 # Vivado install tips
 Vivado should be installed in the /tools directory. 
