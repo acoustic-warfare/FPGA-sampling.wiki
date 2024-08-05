@@ -8,7 +8,8 @@ To be able to build the project some hardware and programs are required.
 Zybo Z7-20 <br/>
 Microphone array <br/>
 12-pin PMOD cables <br/>
-Ethernet cable <br/>
+Ethernet cables <br/>
+Ethernet switch <br/>
 5V external power supply with a barrel jack connector (coaxial power connector)
 
 ## Software
@@ -16,6 +17,7 @@ Required:
 [Vivado 2022.1](https://www.xilinx.com/support/download/index.html/content/xilinx/en/downloadNav/vivado-design-tools/archive.html) AS WELL AS [Vivado 2017.4](https://www.xilinx.com/support/download/index.html/content/xilinx/en/downloadNav/vivado-design-tools/archive.html) other versions of Vivado will also work but have not been tested on. If you use Vivado 2020.1 or newer Vitis will be used instead of SDK and some changes might be needed. <br/>
 [SDK](https://www.xilinx.com/products/design-tools/legacy-tools/sdk.html) will be included in Vivado 2017.4.  
 In this project Vivado 2017.4 will only be used for it's SDK to generate a .elf file and Vivado 2022.1 for building the bitstream. 
+We use two versions since 2022.1 is more stable to build on ubuntu but we dont have disk space for the new vitis so we have to download 2017.4 that have sdk for generating .elf files for the ps logic. 
 
 [Zsh and Aactivator](https://github.com/acoustic-warfare/FPGA-sampling/wiki/Setup-tips-for-Ubuntu-23.04#configure-zsh-and-aactivator) for sourcing the project's environment. 
 
@@ -161,15 +163,15 @@ Various problems can occur when trying to launch this program. Here is some help
 
 ## Vivado problems
 
-If the bit-stream generation was unsuccessful here are some tips: 
+Remember to always be gentle to Vivado otherwise you run the risk of upsetting the Vivado gods and you will never be able to build a bitstream again :zap:. Solutions might be illogical and bugs never get fixed but remember some how we have no better alternative. :tophat: :star:
 
 ### Vivado not able to config Zynq block
 
-If Vivado is unable to configure the Zynq block in the block design this can be due to the Vivado version used. Vivado 2020.2 on Linux is one of the version that have this problem. However this project should still work since the Zynq block is preconfigured from a .tcl script. 
+If Vivado is unable to configure the Zynq block in the block design this can be due to the Vivado version used. Vivado 2020.2 on Linux is one of the version that have this problem. However this project should still work since the Zynq block is preconfigured from a .tcl script. If you need a new block design you have to run the auto configuration of zynq block in 2017.4 export the block design to .tcl file, change every mention of vivado version 2017.4 to 2022.1 and then open the tcl block design in vivado 2022.1. 
 
 ### Vivado crashing when trying to generate a bit-stream
-
-A solution for this problem has not been found. Try again and set "Number of jobs" to 1 in Vivado or in [build_axi_full.tcl](https://github.com/acoustic-warfare/FPGA-sampling/blob/main/pl/scripts/build_axi_full/build_axi_full.tcl), on line 66. 
+This seems to not be a problem on Vivado 2022.1, if it crashes you probably ran out of ram. Try increasing your swap or get a better computer :desktop_computer: 
+You can try again and set "Number of jobs" to 1 in Vivado or in [build_axi_full.tcl](https://github.com/acoustic-warfare/FPGA-sampling/blob/main/pl/scripts/build_axi_full/build_axi_full.tcl). But this do not solve the problem completely. 
 
 ## No data received  
 
