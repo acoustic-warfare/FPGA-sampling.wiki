@@ -1,5 +1,7 @@
 # Here are a list of things that are currently not working, not up to date or not implemented
 
+- **Fir filter:** The filter is not tested enough and the coefficients might not be optimal, This could be done a lot better and making it reliable would allow us to start using it in beamforming-lk. The optimal filter would be a band-pass with cutoff at 200Hz and 4 kHz but a high-pass with cutoff at 200Hz or low-pass with cutoff at 4 kHz would help.
+
 - **Simulated array:** The simulated array was designed to run on the same FPGA as the sampler as well as on a separate FPGA connected together with jumper cables. Currently, the simulated array have to be fixed for both applications. The simulated array that runs on the same FPGA have the wrong timing since it had to be changed late when longer cables where introduced. Then the second problem is that the simulated array that runs on a separate FPGA have problems with the clocks making us miss some samples. This is a harder problem that might take a bit of work to fix. 
 
 - **Simulated array order:** This is just a small fix for the simulated array on the same FPGA as the sampler when we are running with four arrays that are not in the order of the connections (JE fisrt, JB second, JC third and JD last) it would be nice to also have the simulated array able to work in this order. This could simply be done by swapping some outputs in the simulated_array.vhd. It would be nice to have a parameter to set this from the top file :smile:. 
