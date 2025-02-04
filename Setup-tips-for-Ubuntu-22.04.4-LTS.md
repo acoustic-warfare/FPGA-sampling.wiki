@@ -220,7 +220,7 @@ To run:
 sudo minicom -b 115200 -o -D /dev/ttyUSB1
 ```
 
-## Vivado install on ubuntu 2024 and later
+# Vivado install on ubuntu 2024 and later
 
 ```shell
 apt update
