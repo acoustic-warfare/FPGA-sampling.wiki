@@ -233,7 +233,6 @@ sudo apt install libfuse2
 ```
 
 ```shell
-## Test this and add it to last block if it works :)
 sudo mkdir /tools
 sudo chmod 777 /tools
 ```
