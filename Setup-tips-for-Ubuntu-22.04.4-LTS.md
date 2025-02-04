@@ -234,8 +234,8 @@ sudo apt install libfuse2
 
 ```shell
 ## Test this and add it to last block if it works :)
-mkdir /tools
-chmod 777 /tools
+sudo mkdir /tools
+sudo chmod 777 /tools
 ```
 
 Vivado 2017.4 on ubuntu 24.4
