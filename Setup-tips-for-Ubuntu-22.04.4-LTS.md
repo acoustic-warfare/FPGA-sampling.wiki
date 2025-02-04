@@ -219,3 +219,43 @@ To run:
 ``` shell
 sudo minicom -b 115200 -o -D /dev/ttyUSB1
 ```
+
+## Vivado install on ubuntu 2024 and later
+
+```shell
+apt update
+sudo apt upgrade
+sudo apt install libncurses5
+sudo apt install libtinfo5
+sudo apt install libncurses5-dev libncursesw5-dev
+sudo apt install ncurses-compat-libs
+sudo apt install libfuse2
+```
+
+```shell
+## Test this and add it to last block if it works :)
+mkdir /tools
+chmod 777 /tools
+```
+
+Vivado 2017.4 on ubuntu 24.4
+
+```shell
+wget http://archive.ubuntu.com/ubuntu/pool/main/n/ncurses/libtinfo5_6.1-1ubuntu1.18.04.1_amd64.deb
+wget http://archive.ubuntu.com/ubuntu/pool/main/n/ncurses/libncurses5_6.1-1ubuntu1.18.04.1_amd64.deb
+```
+
+```shell
+dpkg-deb -x libtinfo5_6.1-1ubuntu1.18.04.1_amd64.deb libtinfo5
+dpkg-deb -x libncurses5_6.1-1ubuntu1.18.04.1_amd64.deb libncurses5
+```
+
+```shell
+sudo mv libtinfo5/lib/x86_64-linux-gnu/* /lib/x86_64-linux-gnu/
+sudo mv libncurses5/lib/x86_64-linux-gnu/* /lib/x86_64-linux-gnu/
+```
+
+```shell
+sudo ldconfig
+ldconfig -p | grep -E 'libtinfo|libncurses'
+```
