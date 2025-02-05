@@ -220,6 +220,31 @@ To run:
 sudo minicom -b 115200 -o -D /dev/ttyUSB1
 ```
 
+# Increase buffer to not miss any incoming udp packets when recording
+check old size
+``` shell
+sysctl net.core.rmem_max
+sysctl net.core.rmem_default
+```
+
+File to change size
+``` shell
+sudo nano /etc/sysctl.conf
+```
+
+add these rows:
+``` shell
+net.core.rmem_max=8388608
+net.core.rmem_default=8388608
+```
+
+apply changes and verify new size
+``` shell
+sudo sysctl -p
+sysctl net.core.rmem_max
+sysctl net.core.rmem_default
+```
+
 # Vivado install on ubuntu 2024 and later
 
 ```shell
