@@ -23,16 +23,17 @@ Here is all the RTL code located (pl=programmable logic). Some files might be sl
 The PS (processing system) folder contain the code to run the UDP socket on the Arm core of the Zynq SoC. Please only modify main.c if you don't know what your doing :thinking:. The main.c sets the mic order received by the PC. 
 
 ### python_scripts directory (some are not in python :upside_down_face:):
-Record data using the alias ``save_and_plot`` it uses the **udp_reciver.cpp** script to receive data and save it to a .bin file. Make sure you have the correct folders to not get any errors. The ``save_and_plot`` alias also calls the **analyze_simple.py** script that quickly gives a overview of the data. 
-**analyze_two_simple.py** the script compares the frequency spectrum of two recordings.
-**post_process_recording.py** converts the .bin file to a .txt that is readable. 
-**sound_player.py** play the sound from a recording, dont work with the channelizers (since data is in frequency domain, by doing inverse fft this can be fixed). 
+- Record data using the alias ``save_and_plot`` it uses the **udp_reciver.cpp** script to receive data and save it to a .bin file. Make sure you have the correct folders to not get any errors. The ``save_and_plot`` alias also calls the **analyze_simple.py** script that quickly gives a overview of the data. 
+- **analyze_two_simple.py** the script compares the frequency spectrum of two recordings.
+- **post_process_recording.py** converts the .bin file to a .txt that is readable. 
+- **sound_player.py** play the sound from a recording, dont work with the channelizers (since data is in frequency domain, by doing inverse fft this can be fixed). 
+- **gen_array_data.py** used to generate data for the simulated array. 
 
-**gen_array_data.py** used to generate data for the simulated array. 
-./python_scripts/calibration contains Jakob's thesis scripts.
-./python_scripts/phase_scripts contains Jakob's thesis scripts.
-./python_scripts/channelizer contains Ivar's thesis scripts.
-./python_scripts/fft contains Ivar's thesis scripts.
-./python_scripts/filter_test contains Ivar's thesis scripts.
 Most(but not all) of these thesis scripts are outdated or redundant. 
+- ./python_scripts/calibration contains Jakob's thesis scripts.
+- ./python_scripts/phase_scripts contains Jakob's thesis scripts.
+- ./python_scripts/channelizer contains Ivar's thesis scripts.
+- ./python_scripts/fft contains Ivar's thesis scripts.
+- ./python_scripts/filter_test contains Ivar's thesis scripts.
+
 
