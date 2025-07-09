@@ -29,11 +29,12 @@ The PS (processing system) folder contain the code to run the UDP socket on the 
 - **sound_player.py** play the sound from a recording, dont work with the channelizers (since data is in frequency domain, by doing inverse fft this can be fixed). 
 - **gen_array_data.py** used to generate data for the simulated array. 
 
-Most(but not all) of these thesis scripts are outdated or redundant. 
+
 - ./python_scripts/calibration contains Jakob's thesis scripts.
 - ./python_scripts/phase_scripts contains Jakob's thesis scripts.
 - ./python_scripts/channelizer contains Ivar's thesis scripts.
 - ./python_scripts/fft contains Ivar's thesis scripts.
 - ./python_scripts/filter_test contains Ivar's thesis scripts.
 
+Most(but not all) of these thesis scripts are outdated or redundant.
 
