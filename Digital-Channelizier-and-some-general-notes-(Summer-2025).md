@@ -22,7 +22,7 @@ Here is all the RTL code located (pl=programmable logic). Some files might be sl
 ### ps directory
 The PS (processing system) folder contain the code to run the UDP socket on the Arm core of the Zynq SoC. Please only modify main.c if you don't know what your doing :thinking:. The main.c sets the mic order received by the PC. 
 
-### Python scripts (some are not in python :upside_down_face::
+### python_scripts directory (some are not in python :upside_down_face:):
 Record data using the alias ``save_and_plot`` it uses the **udp_reciver.cpp** script to receive data and save it to a .bin file. Make sure you have the correct folders to not get any errors. The ``save_and_plot`` alias also calls the **analyze_simple.py** script that quickly gives a overview of the data. 
 **analyze_two_simple.py** the script compares the frequency spectrum of two recordings.
 **post_process_recording.py** converts the .bin file to a .txt that is readable. 
