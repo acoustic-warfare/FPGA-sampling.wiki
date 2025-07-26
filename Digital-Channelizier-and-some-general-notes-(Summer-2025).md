@@ -2,7 +2,9 @@
 
 This page is dedicate to briefly explain the digital channelizers and the current state of the repo. The channelizers are are implemented to lower the data rate by selecting only part of the acoustic spectrum. Two versions are available, one time domain band-pass filter implementation and another that works in the frequency domain. The recommended version is the FFT implementation because of higher resolution and overall better design. :1st_place_medal: 
 
-The band-pass subband channelizer is available in the branch: [legacy_bandpass_channelizer](https://github.com/acoustic-warfare/FPGA-sampling/tree/legacy_bandpass_channelizer) 
+The channelizers are both implemeted to filter out noise outside of the most "active" region. The FFT implementation separates the incoming sound signal and then uses a EMA-filter (Exponentiation Moving Average) to determine the most active region in the sound spectrum. The microphones have problem with noise in the low frequencies range and therefore signals in the lowest bins are always discarded. The new signal containing a narrow band of the full spectrum with the active range is then sent to the computer. Checkout the recordings to get a understanding of the microphone format. Basically one sub-band of one sample for all microphones are sent in each Ethernet packet. The sub-band number is indicated in the header(when we say header we don't mean the actual Ethernet header but a custom header in the start of the payload). There are currently no working beamforming implementation using the digital channelizers :disappointed: so please help convert the old one to handle the FFT data and the dynamically selected sub-bans.
+
+The band-pass sub-band channelizer is available in the branch: [legacy_bandpass_channelizer](https://github.com/acoustic-warfare/FPGA-sampling/tree/legacy_bandpass_channelizer) 
 
 The FFT channelizer is available in the main branch: [main](https://github.com/acoustic-warfare/FPGA-sampling)
 
